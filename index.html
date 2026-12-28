@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PH-NF-2057/17 // PHONETERIA MED-TERMINAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="cyan">
+  <!-- Эффект CRT-сканлайнов поверх экрана -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Экран загрузки медицинского терминала -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-box">
+      <div class="boot-header">PHONETERIA NEURO-OS v57.4 // ИНИЦИАЛИЗАЦИЯ</div>
+      <pre id="boot-log" class="boot-log"></pre>
+      <button id="skip-boot" class="term-btn">[ ПРОПУСТИТЬ ЗАГРУЗКУ ]</button>
+    </div>
+  </div>
+
+  <!-- Всплывающее системное уведомление -->
+  <div id="terminal-toast" class="terminal-toast" role="alert"></div>
+
+  <!-- Основной контейнер терминала -->
+  <div class="terminal-shell">
+    <!-- Верхняя системная панель -->
+    <header class="top-bar">
+      <div class="top-left">
+        <span class="status-dot"></span>
+        <span class="sys-title">PHONETERIA // MED-ARCHIVE NET</span>
+        <span class="badge">ДОКУМЕНТ № PH-NF-2057/17</span>
+      </div>
+      <div class="top-right">
+        <span class="badge warn">ГРИФ: ВНУТРЕННЕЕ ПОЛЬЗОВАНИЕ</span>
+        <span id="terminal-clock" class="clock">2057-00-00 00:00:00</span>
+      </div>
+    </header>
+
+    <!-- Шапка документа + живой ЭЭГ-монитор -->
+    <section class="hero-panel">
+      <div class="hero-info">
+        <div class="doc-kicker">ДИССЕРТАЦИОННАЯ РАБОТА // СПЕЦИАЛЬНОСТЬ 3.1.17</div>
+        <h1>Модуляция синаптической пластичности и деконструкция травматических энграмм при резистентном ПТСР с применением кетаминовых комплексов нового поколения</h1>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">АВТОР:</span>
+            <span class="meta-value">Deaymel (бывший профессор, к.м.н. 3.1.17)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">ПОДРАЗДЕЛЕНИЕ:</span>
+            <span class="meta-value">Нейрофармакологическое отделение отряда Phoneteria</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">НАУЧНЫЙ РУКОВОДИТЕЛЬ:</span>
+            <span class="meta-value">Отсутствует (независимое исследование)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">ПРОТОКОЛ / ПРЕПАРАТ:</span>
+            <span class="meta-value accent">PH-K57 // Липо-РК57 (R-кетамин)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Живой ЭЭГ-монитор -->
+      <div class="biomonitor-card">
+        <div class="biomonitor-head">
+          <span>EEG-SYNC // BDNF-mTOR</span>
+          <span class="live-tag">● LIVE</span>
+        </div>
+        <canvas id="eeg-canvas" width="320" height="110"></canvas>
+        <div class="biomonitor-stats">
+          <div><span>РИТМ:</span> <b>ТЕТА-ГАММА</b></div>
+          <div><span>ДИССОЦИАЦИЯ:</span> <b class="ok">НИЗКАЯ (8.3%)</b></div>
+          <div><span>РЕМИССИЯ:</span> <b class="ok">83.3%</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Панель управления и навигация -->
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-title">НАВИГАЦИЯ АРХИВА</div>
+        <nav class="nav-list">
+          <button class="nav-btn active" data-tab="all">[00] ВЕСЬ ДОКУМЕНТ</button>
+          <button class="nav-btn" data-tab="overview">[01] АКТУАЛЬНОСТЬ И ЦЕЛЬ</button>
+          <button class="nav-btn" data-tab="neuro">[02] НЕЙРОБИОЛОГИЯ</button>
+          <button class="nav-btn" data-tab="stats">[03] СТАТИСТИКА CAPS-5</button>
+          <button class="nav-btn" data-tab="cases">[04] КЛИНИЧЕСКИЕ СЛУЧАИ</button>
+          <button class="nav-btn" data-tab="safety">[05] РИСКИ И БЕЗОПАСНОСТЬ</button>
+          <button class="nav-btn" data-tab="conclusion">[06] ВЫВОДЫ И ИСТОЧНИКИ</button>
+        </nav>
+
+        <div class="sidebar-tools">
+          <div class="sidebar-title">СИСТЕМНЫЕ ФУНКЦИИ</div>
+          <button id="btn-theme" class="term-btn full">РЕЖИМ ЭКРАНА: CYAN</button>
+          <button id="btn-print" class="term-btn full">ЭКСПОРТ / ПЕЧАТЬ PDF</button>
+        </div>
+
+        <div class="sidebar-stamp">
+          <div>СТАТУС ФАЙЛА:</div>
+          <div class="stamp-ok">ГОТОВ К ЗАЩИТЕ</div>
+          <div class="stamp-sub">АРХИВ PHONETERIA // 2057</div>
+        </div>
+      </aside>
+
+      <!-- Контент диссертации -->
+      <main class="content">
+        <!-- РАЗДЕЛ 1 -->
+        <article class="doc-section" data-section="overview">
+          <div class="section-header">
+            <span class="sec-num">01</span>
+            <h2>АКТУАЛЬНОСТЬ И ЦЕЛЬ ИССЛЕДОВАНИЯ</h2>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-val">&gt; 58%</div>
+              <div class="kpi-desc">Доля резистентного ПТСР среди оперативного персонала к 2057 г.</div>
+            </div>
+            <div class="kpi-card highlight">
+              <div class="kpi-val">83.3%</div>
+              <div class="kpi-desc">Устойчивая 90-дневная ремиссия по протоколу PH-K57</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val">19 сут.</div>
+              <div class="kpi-desc">Средний срок возврата к службе (против 165 суток в контроле)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val">0%</div>
+              <div class="kpi-desc">Зафиксированных случаев лекарственной зависимости</div>
+            </div>
+          </div>
+
+          <p>
+            К 2057 году классические протоколы терапии посттравматического стрессового расстройства
+            (СИОЗС и длительная когнитивно-поведенческая терапия) окончательно утратили эффективность
+            в условиях закрытых исследовательских и тактических комплексов. Высокая интенсивность
+            когнитивно-травматических нагрузок приводит к тому, что доля фармакорезистентного ПТСР среди
+            оперативного персонала превышает <strong>58%</strong>, а стандартная реабилитация занимает от 6 до 14 месяцев.
+          </p>
+
+          <div class="callout">
+            <div class="callout-title">// ЦЕЛЬ ИССЛЕДОВАНИЯ</div>
+            <p>
+              Оценить клиническую эффективность и профиль безопасности протокола таргетной
+              кетамин-ассистированной нейрокоррекции (<strong>PH-K57</strong>) для ускоренного
+              купирования симптомов ПТСР и восстановления когнитивной стабильности сотрудников.
+            </p>
+          </div>
+        </article>
+
+        <!-- РАЗДЕЛ 2 -->
+        <article class="doc-section" data-section="neuro">
+          <div class="section-header">
+            <span class="sec-num">02</span>
+            <h2>НЕЙРОБИОЛОГИЧЕСКАЯ БАЗА (МЕХАНИЗМ ДЕЙСТВИЯ)</h2>
+          </div>
+
+          <p>
+            В основе метода лежит фундаментальный нейробиологический механизм, подтверждённый в первой
+            четверти XXI века и модернизированный средствами нейрофармакологии 2050-х годов:
+          </p>
+
+          <div class="pipeline">
+            <div class="step-card">
+              <div class="step-tag">ЭТАП 01 // РЕЦЕПТОРНЫЙ УРОВЕНЬ</div>
+              <h3>Блокада NMDA-рецепторов и глутаматный каскад</h3>
+              <p>
+                Субанестетические дозы кетамина действуют как неконкурентный антагонист NMDA-рецепторов
+                на тормозных ГАМК-интернейронах медиальной префронтальной коры. Снятие торможения вызывает
+                контролируемый выброс глутамата и активацию AMPA-рецепторов.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-tag">ЭТАП 02 // СИНАПТИЧЕСКАЯ ПЛАСТИЧНОСТЬ</div>
+              <h3>Быстрый синаптогенез (BDNF / mTOR)</h3>
+              <p>
+                Активация AMPA запускает высвобождение нейротрофического фактора мозга (<strong>BDNF</strong>)
+                и сигнальный каскад <strong>mTOR</strong>. В течение 24–72 часов восстанавливаются дендритные
+                шипики и синаптические связи, разрушенные хронической гиперкортизолемией.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-tag">ЭТАП 03 // МОДЕРНИЗАЦИЯ 2057 ГОДА</div>
+              <h3>Таргетный комплекс «Липо-РК57»</h3>
+              <p>
+                Вместо рацемической смеси начала века в отделении Phoneteria применяется очищенный стереоизомер
+                <strong>R-кетамин (аркетамин)</strong> в липосомальной нанооболочке, обеспечивающей селективное
+                прохождение гематоэнцефалического барьера с минимальной диссоциацией.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-tag">ЭТАП 04 // КОГНИТИВНАЯ СЕЛЕКЦИЯ</div>
+              <h3>Окно реконсолидации памяти</h3>
+              <p>
+                Инфузия синхронизируется с ЭЭГ-нейроинтерфейсом в момент контролируемой реактивации
+                травматического воспоминания. В фазе высокой пластичности эмоциональный заряд энграммы
+                (гиперактивность миндалевидного тела) отсекается, при этом фактологическая память и боевые
+                навыки субъекта остаются нетронутыми.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- РАЗДЕЛ 3 -->
+        <article class="doc-section" data-section="stats">
+          <div class="section-header">
+            <span class="sec-num">03</span>
+            <h2>МАТЕРИАЛЫ, МЕТОДЫ И СТАТИСТИКА</h2>
+          </div>
+
+          <p>
+            В исследовании приняли участие <strong>36 сотрудников</strong> (возраст 24–46 лет) с подтверждённым
+            резистентным ПТСР (исходный балл по клинической шкале <strong>CAPS-5</strong> — выше 45).
+            Пациенты распределены на три равные группы (<code>n = 12</code>):
+          </p>
+
+          <ul class="term-list">
+            <li><strong>Группа А (контроль):</strong> стандартная терапия (СИОЗС + психотерапия).</li>
+            <li><strong>Группа B:</strong> классический протокол инфузий рацемического кетамина (образца 2020-х гг.).</li>
+            <li><strong>Группа C (протокол PH-K57):</strong> таргетный <code>Липо-РК57</code> + направленная реконсолидация под ЭЭГ-мониторингом.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <div class="table-caption">ТАБЛИЦА 1. ДИНАМИКА СИМПТОМОВ ПТСР (СРЕДНИЙ БАЛЛ CAPS-5) И СРОКИ РЕАБИЛИТАЦИИ</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Показатель</th>
+                  <th>Группа А (Стандарт)</th>
+                  <th>Группа B (Рацемический)</th>
+                  <th class="col-accent">Группа C (PH-K57)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Исходный балл CAPS-5 (День 0)</td>
+                  <td>54,2</td>
+                  <td>55,8</td>
+                  <td class="col-accent">56,4</td>
+                </tr>
+                <tr>
+                  <td>Балл через 72 часа</td>
+                  <td>53,9</td>
+                  <td>36,1</td>
+                  <td class="col-accent">29,5</td>
+                </tr>
+                <tr>
+                  <td>Балл на 14-й день (после курса)</td>
+                  <td>49,4</td>
+                  <td>27,8</td>
+                  <td class="col-accent"><strong>18,2</strong></td>
+                </tr>
+                <tr>
+                  <td>Устойчивая ремиссия (90 дней)</td>
+                  <td>16,7%</td>
+                  <td>58,3%</td>
+                  <td class="col-accent"><strong>83,3%</strong></td>
+                </tr>
+                <tr>
+                  <td>Средний срок возврата к службе</td>
+                  <td>165 суток</td>
+                  <td>42 суток</td>
+                  <td class="col-accent"><strong>19 суток</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Визуальная шкала сравнения CAPS-5 на 14-й день -->
+          <div class="chart-box">
+            <div class="chart-title">ВИЗУАЛИЗАЦИЯ СНИЖЕНИЯ CAPS-5 НА 14-Е СУТКИ (ПОРОГ РЕМИССИИ &lt; 20)</div>
+            <div class="bar-row">
+              <span>Группа А (49.4)</span>
+              <div class="bar-track"><div class="bar-fill danger" style="width: 82%"></div></div>
+            </div>
+            <div class="bar-row">
+              <span>Группа B (27.8)</span>
+              <div class="bar-track"><div class="bar-fill warn" style="width: 46%"></div></div>
+            </div>
+            <div class="bar-row">
+              <span>Группа C (18.2)</span>
+              <div class="bar-track"><div class="bar-fill ok" style="width: 30%"></div></div>
+            </div>
+          </div>
+
+          <p class="note">
+            * Примечание: снижение показателя CAPS-5 ниже 20 баллов соответствует клинической ремиссии и допуску к стандартным задачам.
+          </p>
+        </article>
+
+        <!-- РАЗДЕЛ 4 -->
+        <article class="doc-section" data-section="cases">
+          <div class="section-header">
+            <span class="sec-num">04</span>
+            <h2>КЛИНИЧЕСКИЕ СЛУЧАИ (АРХИВ PHONETERIA)</h2>
+          </div>
+
+          <div class="cases-grid">
+            <!-- Случай 1 -->
+            <div class="case-card">
+              <div class="case-head">
+                <div>
+                  <span class="case-id">СЛУЧАЙ №1 // СУБЪЕКТ PH-014</span>
+                  <div class="case-role">Оперативник группы реагирования</div>
+                </div>
+                <span class="status-pill ok">ДОПУЩЕН К СЛУЖБЕ</span>
+              </div>
+
+              <div class="case-body">
+                <p>
+                  <strong>Анамнез:</strong> Острое тяжёлое ПТСР после 14-часовой изоляции в секторе
+                  <span class="redacted" title="Нажмите для проверки допуска">[ДАННЫЕ УДАЛЕНЫ]</span>
+                  при нарушении периметра. Выраженные флешбэки, гипервигильность, стойкая инсомния
+                  (сон менее 2,5 часов в сутки), вспышки агрессии.
+                </p>
+                <p>
+                  <strong>Терапия:</strong> 4 сеанса по протоколу <code>PH-K57</code> (интервал 72 часа)
+                  с прицельной деактивацией триггерных стимулов (акустический спектр тревоги).
+                </p>
+                <p>
+                  <strong>Результат:</strong> После 2-го сеанса ночные кошмары купированы полностью.
+                  Оперативник прошёл переаттестацию и возвращён в строй на 21-е сутки; рецидивов в течение
+                  4 месяцев не зафиксировано.
+                </p>
+              </div>
+
+              <div class="case-metrics">
+                <div>CAPS-5 ДО: <strong class="danger-txt">62</strong></div>
+                <div>→</div>
+                <div>CAPS-5 ПОСЛЕ: <strong class="ok-txt">17</strong></div>
+                <div class="delta">(-72.6%)</div>
+              </div>
+            </div>
+
+            <!-- Случай 2 -->
+            <div class="case-card">
+              <div class="case-head">
+                <div>
+                  <span class="case-id">СЛУЧАЙ №2 // СУБЪЕКТ PH-029</span>
+                  <div class="case-role">Сотрудник исследовательского крыла</div>
+                </div>
+                <span class="status-pill warn">НАБЛЮДЕНИЕ ЗАВЕРШЕНО</span>
+              </div>
+
+              <div class="case-body">
+                <p>
+                  <strong>Анамнез:</strong> Хроническое ПТСР с диссоциативными эпизодами и выраженной
+                  ангедонией после инцидента с когнитивно-агрессивным объектом
+                  <span class="redacted" title="Нажмите для проверки допуска">[КЛАССИФИКАЦИЯ СКРЫТА]</span>.
+                  Две предыдущие линии антидепрессантов эффекта не дали.
+                </p>
+                <p>
+                  <strong>Терапия:</strong> Расширенный курс — 6 сеансов <code>PH-K57</code> в комбинации с
+                  низкочастотной транскраниальной магнитной стимуляцией (ТМС) в пике экспрессии BDNF.
+                </p>
+                <p>
+                  <strong>Результат:</strong> Устранены панические атаки, восстановлена концентрация внимания.
+                  Зафиксирован временный побочный эффект: умеренное эмоциональное притупление, полностью
+                  регрессировавшее через 10 суток после завершения курса.
+                </p>
+              </div>
+
+              <div class="case-metrics">
+                <div>CAPS-5 ДО: <strong class="danger-txt">54</strong></div>
+                <div>→</div>
+                <div>CAPS-5 ПОСЛЕ: <strong class="ok-txt">21</strong></div>
+                <div class="delta">(-61.1%)</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- РАЗДЕЛ 5 -->
+        <article class="doc-section" data-section="safety">
+          <div class="section-header">
+            <span class="sec-num">05</span>
+            <h2>ОЦЕНКА РИСКОВ И ПРОФИЛЬ БЕЗОПАСНОСТИ</h2>
+          </div>
+
+          <div class="alert-box">
+            <strong>⚠ ОГРАНИЧЕНИЕ ПРОТОКОЛА:</strong> Превышение лимита в 6 последовательных циклов
+            повышает риск аффективного уплощения. Самостоятельный доступ персонала к препарату
+            <code>Липо-РК57</code> категорически запрещён регламентом безопасности Phoneteria.
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-caption">ТАБЛИЦА 2. ЧАСТОТА НЕЖЕЛАТЕЛЬНЫХ ЯВЛЕНИЙ В ГРУППАХ B И C</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Нежелательное явление</th>
+                  <th>Группа B (Рацемический)</th>
+                  <th class="col-accent">Группа C (PH-K57)</th>
+                  <th>Способ купирования</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Выраженная диссоциация / дереализация</td>
+                  <td>66,7%</td>
+                  <td class="col-accent"><strong>8,3%</strong></td>
+                  <td>Коррекция скорости инфузии</td>
+                </tr>
+                <tr>
+                  <td>Транзиторный подъём АД (&gt; 150/95)</td>
+                  <td>33,3%</td>
+                  <td class="col-accent"><strong>16,7%</strong></td>
+                  <td>Мониторинг, при необходимости альфа-2-агонисты</td>
+                </tr>
+                <tr>
+                  <td>Временное эмоциональное притупление</td>
+                  <td>8,3%</td>
+                  <td class="col-accent"><strong>16,7%</strong></td>
+                  <td>Ограничение курса (не более 6 сеансов)</td>
+                </tr>
+                <tr>
+                  <td>Признаки лекарственной зависимости</td>
+                  <td>0%</td>
+                  <td class="col-accent"><strong>0%</strong></td>
+                  <td>Строго стационарное введение под контролем</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- РАЗДЕЛ 6 -->
+        <article class="doc-section" data-section="conclusion">
+          <div class="section-header">
+            <span class="sec-num">06</span>
+            <h2>ВЫВОДЫ И СПИСОК ИСТОЧНИКОВ</h2>
+          </div>
+
+          <ol class="term-olist">
+            <li>
+              <strong>Эффективность подтверждена:</strong> протокол <code>PH-K57</code> обеспечивает
+              клиническую ремиссию у <strong>83,3%</strong> пациентов с резистентным ПТСР и сокращает сроки
+              возврата персонала к работе более чем в 8 раз по сравнению со стандартной терапией.
+            </li>
+            <li>
+              <strong>Преимущество таргетной формы:</strong> использование липосомального R-кетамина снижает
+              частоту тяжёлой диссоциации в 8 раз при сохранении высокого нейропластического потенциала (BDNF/mTOR).
+            </li>
+            <li>
+              <strong>Ограничения протокола:</strong> превышение порога в 6 циклов повышает риск временного
+              аффективного уплощения; введение допускается только под стационарным ЭЭГ-контролем.
+            </li>
+            <li>
+              <strong>Рекомендация:</strong> утвердить протокол <code>PH-K57</code> в качестве базового стандарта
+              экстренной нейрореабилитации в Нейрофармакологическом отделении отряда Phoneteria.
+            </li>
+          </ol>
+
+          <div class="refs-box">
+            <div class="refs-title">// СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ</div>
+            <ol class="refs-list">
+              <li><em>Duman R. S., Aghajanian G. K.</em> Synaptic dysfunction in depression and stress: potential therapeutic targets // Science. — 2012. — Vol. 338.</li>
+              <li><em>Feder A. et al.</em> A Randomized Controlled Trial of Repeated Ketamine Administration for Chronic Posttraumatic Stress Disorder // American Journal of Psychiatry. — 2021. — Vol. 178(2).</li>
+              <li><em>Корсаков В. И., Лин Ч.</em> Нанокапсулированные стереоизомеры аркетамина в коррекции когнитивных травм // Вестник прикладной нейрофармакологии. — 2049. — № 4.</li>
+              <li><em>Внутренний регламент отряда Phoneteria № 12-Б:</em> «Стандарты психофизиологического допуска персонала после контакта с факторами высокого риска». — 2055.</li>
+            </ol>
+          </div>
+
+          <footer class="signature-block">
+            <div>
+              <div class="sig-label">ЭЛЕКТРОННАЯ ПОДПИСЬ ИССЛЕДОВАТЕЛЯ:</div>
+              <div class="sig-name">Deaymel // бывший профессор, к.м.н. (3.1.17)</div>
+            </div>
+            <div class="sig-hash">
+              <div>CHECKSUM: PH57-9F4A-K57E-3117</div>
+              <div>STATUS: VERIFIED // PHONETERIA MED-NET</div>
+            </div>
+          </footer>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
