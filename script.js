@@ -1,9 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
-  initTheme();
+  initControls();
+  initScrollProgress();
   initBrainDiagram();
   initSynapseDiagram();
+  initCalculator();
   initCapsChart();
   initCadssChart();
+  initCaseFilters();
+  initCitations();
   initTocSpy();
   initSearch();
 });
@@ -60,19 +64,68 @@ const BRAIN_DATA = {
   }
 };
 
-function initTheme() {
-  const btn = document.getElementById("theme-toggle");
-  const printBtn = document.getElementById("print-btn");
+function cssVar(name) {
+  return getComputedStyle(document.body).getPropertyValue(name).trim();
+}
 
-  btn.addEventListener("click", () => {
+function showToast(text) {
+  const el = document.getElementById("copy-toast");
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function initControls() {
+  const themeBtn = document.getElementById("theme-toggle");
+  const printBtn = document.getElementById("print-btn");
+  const copyBtn = document.getElementById("copy-gost-btn");
+  const decBtn = document.getElementById("font-dec");
+  const incBtn = document.getElementById("font-inc");
+  let fontSize = 15;
+
+  themeBtn.addEventListener("click", () => {
     const isPaper = document.body.getAttribute("data-theme") === "paper";
     document.body.setAttribute("data-theme", isPaper ? "terminal" : "paper");
-    btn.textContent = isPaper ? "Режим: Терминал" : "Режим: Бланк";
+    themeBtn.textContent = isPaper ? "Режим: Терминал" : "Режим: Бланк";
     drawCapsChart();
     drawCadssChart();
   });
 
-  printBtn.addEventListener("click", () => window.print());
+  printBtn.addEventListener("click", () => {
+    document.querySelectorAll(".case-details").forEach((d) => {
+      d.open = true;
+    });
+    window.print();
+  });
+
+  decBtn.addEventListener("click", () => {
+    fontSize = Math.max(13, fontSize - 1);
+    document.documentElement.style.setProperty("--doc-size", fontSize + "px");
+  });
+
+  incBtn.addEventListener("click", () => {
+    fontSize = Math.min(19, fontSize + 1);
+    document.documentElement.style.setProperty("--doc-size", fontSize + "px");
+  });
+
+  copyBtn.addEventListener("click", () => {
+    const gost = "Deaymel. Клинико-нейробиологическое обоснование применения стереоселективных форм кетамина и направленной реконсолидации памяти в терапии фармакорезистентного посттравматического стрессового расстройства : дис. ... канд. мед. наук : 3.1.17 / Deaymel ; Нейрофармакологическое отделение отряда Phoneteria. — 2057. — Рег. № 2057-04/17.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(gost).then(() => showToast("Библиографическая ссылка (ГОСТ) скопирована"));
+    } else {
+      showToast("Буфер обмена недоступен в текущем браузере");
+    }
+  });
+}
+
+function initScrollProgress() {
+  const fill = document.getElementById("read-progress-fill");
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    fill.style.width = pct.toFixed(1) + "%";
+  }, { passive: true });
 }
 
 function initBrainDiagram() {
@@ -164,6 +217,79 @@ function initSynapseDiagram() {
   setState("ptsd");
 }
 
+function initCalculator() {
+  const range = document.getElementById("calc-weight-range");
+  const num = document.getElementById("calc-weight");
+  const proto = document.getElementById("calc-protocol");
+  const dissoc = document.getElementById("calc-dissoc");
+
+  const outDose = document.getElementById("out-dose");
+  const outConc = document.getElementById("out-conc");
+  const outRate1 = document.getElementById("out-rate1");
+  const outRate2 = document.getElementById("out-rate2");
+  const outNote = document.getElementById("out-note");
+
+  const PROTOS = {
+    r_lip: { mgKg: 0.6, mins: 50, name: "Липосомальный (R)-кетамин", react: true },
+    rs_std: { mgKg: 0.5, mins: 40, name: "Рацемический (R,S)-кетамин", react: false },
+    midaz: { mgKg: 0.045, mins: 40, name: "Мидазолам (контроль)", react: false }
+  };
+
+  function update() {
+    const w = Math.min(130, Math.max(45, Number(num.value) || 75));
+    const cfg = PROTOS[proto.value];
+    const totalMg = w * cfg.mgKg;
+    const conc = totalMg / 50;
+    const baseRate = 50 / (cfg.mins / 60);
+
+    let r1 = baseRate;
+    let r2 = baseRate;
+    if (dissoc.checked) {
+      r1 = baseRate * 0.8;
+      const volFirst = r1 * (15 / 60);
+      const remMins = cfg.mins - 15;
+      r2 = (50 - volFirst) / (remMins / 60);
+    }
+
+    outDose.textContent = totalMg.toFixed(2) + " мг";
+    outConc.textContent = conc.toFixed(2) + " мг/мл";
+    outRate1.textContent = r1.toFixed(1) + " мл/ч";
+    outRate2.textContent = r2.toFixed(1) + " мл/ч";
+
+    const phaseNote = cfg.react
+      ? "Предъинфузионная 5-минутная реактивация энграммы за 15 мин до старта; контроль АД/ЭКГ каждые 10 мин."
+      : "Стандартная сенсорно-нейтральная обстановка; контроль АД/ЭКГ каждые 10 мин и наблюдение 120 мин после окончания.";
+
+    outNote.textContent = `${cfg.name}, длительность ${cfg.mins} мин. ${phaseNote}`;
+  }
+
+  range.addEventListener("input", () => {
+    num.value = range.value;
+    update();
+  });
+
+  num.addEventListener("input", () => {
+    range.value = Math.min(130, Math.max(45, Number(num.value) || 75));
+    update();
+  });
+
+  proto.addEventListener("change", update);
+  dissoc.addEventListener("change", update);
+  update();
+}
+
+function setupCanvas(canvas, cssHeight) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const cssW = Math.max(320, Math.floor(rect.width - 28));
+  canvas.width = Math.floor(cssW * dpr);
+  canvas.height = Math.floor(cssHeight * dpr);
+  canvas.style.height = cssHeight + "px";
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: cssW, h: cssHeight };
+}
+
 const CAPS_POINTS = [0, 1, 3, 7, 14, 30, 60, 90];
 const CAPS_SERIES = [
   { name: "Группа 1 (Контроль)", data: [52.4, 50.8, 49.5, 46.9, 44.1, 43.5, 44.2, 45.1], colorVar: "--muted", visible: true },
@@ -171,9 +297,7 @@ const CAPS_SERIES = [
   { name: "Группа 3 (R + реконсол.)", data: [53.6, 36.8, 30.4, 24.1, 19.2, 20.4, 21.8, 23.1], colorVar: "--accent", visible: true }
 ];
 
-function cssVar(name) {
-  return getComputedStyle(document.body).getPropertyValue(name).trim();
-}
+let capsMetrics = { padL: 52, padR: 22, w: 760 };
 
 function initCapsChart() {
   const canvas = document.getElementById("caps-chart");
@@ -189,12 +313,10 @@ function initCapsChart() {
 
   canvas.addEventListener("mousemove", (e) => {
     const rect = canvas.getBoundingClientRect();
-    const mx = ((e.clientX - rect.left) / rect.width) * canvas.width;
-    const padL = 56;
-    const padR = 26;
-    const plotW = canvas.width - padL - padR;
+    const mx = e.clientX - rect.left;
+    const plotW = capsMetrics.w - capsMetrics.padL - capsMetrics.padR;
     const stepX = plotW / (CAPS_POINTS.length - 1);
-    const idx = Math.round((mx - padL) / stepX);
+    const idx = Math.round((mx - capsMetrics.padL) / stepX);
 
     if (idx < 0 || idx >= CAPS_POINTS.length) {
       tooltip.style.display = "none";
@@ -208,12 +330,17 @@ function initCapsChart() {
 
     tooltip.textContent = lines.join("\n");
     tooltip.style.display = "block";
-    tooltip.style.left = Math.min(e.clientX - rect.left + 14, rect.width - 240) + "px";
-    tooltip.style.top = Math.max(e.clientY - rect.top - 10, 10) + "px";
+    tooltip.style.left = Math.min(mx + 16, rect.width - 235) + "px";
+    tooltip.style.top = Math.max(e.clientY - rect.top - 12, 14) + "px";
   });
 
   canvas.addEventListener("mouseleave", () => {
     tooltip.style.display = "none";
+  });
+
+  window.addEventListener("resize", () => {
+    drawCapsChart();
+    drawCadssChart();
   });
 
   drawCapsChart();
@@ -222,18 +349,16 @@ function initCapsChart() {
 function drawCapsChart() {
   const canvas = document.getElementById("caps-chart");
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const w = canvas.width;
-  const h = canvas.height;
-  const padL = 56;
-  const padR = 26;
-  const padT = 24;
-  const padB = 42;
+  const { ctx, w, h } = setupCanvas(canvas, 300);
+  const padL = 52;
+  const padR = 22;
+  const padT = 22;
+  const padB = 38;
   const plotW = w - padL - padR;
   const plotH = h - padT - padB;
+  capsMetrics = { padL, padR, w };
 
   ctx.clearRect(0, 0, w, h);
-
   const gridColor = cssVar("--border");
   const textColor = cssVar("--muted");
   const amber = cssVar("--amber");
@@ -275,7 +400,7 @@ function drawCapsChart() {
   ctx.fillStyle = textColor;
   CAPS_POINTS.forEach((day, i) => {
     const x = padL + i * stepX;
-    ctx.fillText(`Д${day}`, x, h - 18);
+    ctx.fillText(`Д${day}`, x, h - 16);
   });
 
   CAPS_SERIES.forEach((series) => {
@@ -304,29 +429,57 @@ function drawCapsChart() {
   });
 }
 
+const CADSS_TIMES = [0, 20, 40, 60, 90, 120, 180, 240];
+const CADSS_SETS = [
+  { label: "Группа 1 (Мидазолам)", vals: [1.1, 2.8, 3.4, 2.2, 1.4, 1.1, 1.0, 1.0], colorVar: "--muted" },
+  { label: "Группа 2 ((R,S)-кетамин)", vals: [1.2, 16.4, 24.8, 17.2, 7.6, 3.1, 1.5, 1.2], colorVar: "--red" },
+  { label: "Группа 3 (Липос. R-кетамин)", vals: [1.2, 4.1, 6.9, 7.8, 5.2, 2.4, 1.4, 1.2], colorVar: "--accent" }
+];
+let cadssMetrics = { padL: 52, padR: 22, w: 760 };
+
 function initCadssChart() {
+  const canvas = document.getElementById("cadss-chart");
+  const tooltip = document.getElementById("cadss-tooltip");
+
+  canvas.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const plotW = cadssMetrics.w - cadssMetrics.padL - cadssMetrics.padR;
+    const stepX = plotW / (CADSS_TIMES.length - 1);
+    const idx = Math.round((mx - cadssMetrics.padL) / stepX);
+
+    if (idx < 0 || idx >= CADSS_TIMES.length) {
+      tooltip.style.display = "none";
+      return;
+    }
+
+    const lines = [`Время: ${CADSS_TIMES[idx]} мин`];
+    CADSS_SETS.forEach((s) => lines.push(`${s.label}: ${s.vals[idx].toFixed(1)}`));
+
+    tooltip.textContent = lines.join("\n");
+    tooltip.style.display = "block";
+    tooltip.style.left = Math.min(mx + 16, rect.width - 245) + "px";
+    tooltip.style.top = Math.max(e.clientY - rect.top - 12, 14) + "px";
+  });
+
+  canvas.addEventListener("mouseleave", () => {
+    tooltip.style.display = "none";
+  });
+
   drawCadssChart();
 }
 
 function drawCadssChart() {
   const canvas = document.getElementById("cadss-chart");
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const w = canvas.width;
-  const h = canvas.height;
-  const padL = 56;
-  const padR = 26;
-  const padT = 26;
-  const padB = 42;
+  const { ctx, w, h } = setupCanvas(canvas, 250);
+  const padL = 52;
+  const padR = 22;
+  const padT = 30;
+  const padB = 38;
   const plotW = w - padL - padR;
   const plotH = h - padT - padB;
-
-  const times = [0, 20, 40, 60, 90, 120, 180, 240];
-  const sets = [
-    { label: "Группа 1 (Мидазолам)", vals: [1.1, 2.8, 3.4, 2.2, 1.4, 1.1, 1.0, 1.0], color: cssVar("--muted") },
-    { label: "Группа 2 ((R,S)-кетамин)", vals: [1.2, 16.4, 24.8, 17.2, 7.6, 3.1, 1.5, 1.2], color: cssVar("--red") },
-    { label: "Группа 3 (Липос. R-кетамин)", vals: [1.2, 4.1, 6.9, 7.8, 5.2, 2.4, 1.4, 1.2], color: cssVar("--accent") }
-  ];
+  cadssMetrics = { padL, padR, w };
 
   ctx.clearRect(0, 0, w, h);
   const gridColor = cssVar("--border");
@@ -349,15 +502,16 @@ function drawCadssChart() {
     ctx.fillText(String(val), padL - 10, y);
   }
 
-  const stepX = plotW / (times.length - 1);
+  const stepX = plotW / (CADSS_TIMES.length - 1);
   ctx.textAlign = "center";
   ctx.fillStyle = textColor;
-  times.forEach((m, i) => {
-    ctx.fillText(`${m} мин`, padL + i * stepX, h - 18);
+  CADSS_TIMES.forEach((m, i) => {
+    ctx.fillText(`${m} мин`, padL + i * stepX, h - 16);
   });
 
-  sets.forEach((s, idx) => {
-    ctx.strokeStyle = s.color;
+  CADSS_SETS.forEach((s, idx) => {
+    const color = cssVar(s.colorVar);
+    ctx.strokeStyle = color;
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     s.vals.forEach((v, i) => {
@@ -371,18 +525,83 @@ function drawCadssChart() {
     s.vals.forEach((v, i) => {
       const x = padL + i * stepX;
       const y = padT + plotH - (v / 30) * plotH;
-      ctx.fillStyle = s.color;
+      ctx.fillStyle = color;
       ctx.beginPath();
       ctx.arc(x, y, 3.5, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    const lx = padL + 16 + idx * 235;
-    ctx.fillStyle = s.color;
-    ctx.fillRect(lx, 8, 12, 8);
+    const lx = padL + idx * Math.min(225, plotW / 3);
+    ctx.fillStyle = color;
+    ctx.fillRect(lx, 10, 10, 7);
     ctx.textAlign = "left";
     ctx.fillStyle = cssVar("--text");
-    ctx.fillText(s.label, lx + 18, 12);
+    ctx.fillText(s.label, lx + 15, 13.5);
+  });
+}
+
+function initCaseFilters() {
+  const btns = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".case-entry");
+
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter;
+      btns.forEach((b) => b.classList.toggle("active", b === btn));
+      cards.forEach((card) => {
+        const groups = (card.dataset.group || "").split(" ");
+        const show = filter === "all" || groups.includes(filter);
+        card.classList.toggle("hidden-case", !show);
+      });
+    });
+  });
+}
+
+function initCitations() {
+  const pop = document.getElementById("cite-popover");
+  const refs = document.querySelectorAll(".cite-ref");
+
+  function closePop() {
+    pop.classList.remove("open");
+    pop.setAttribute("aria-hidden", "true");
+  }
+
+  refs.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.ref;
+      const li = document.getElementById("ref-" + id);
+      if (!li) return;
+
+      pop.innerHTML =
+        `<div class="cite-popover-head"><span>Источник [${id}]</span><a href="#ref-${id}" data-jump="${id}">К списку →</a></div>` +
+        `<div>${li.textContent}</div>`;
+
+      const rect = btn.getBoundingClientRect();
+      pop.classList.add("open");
+      pop.setAttribute("aria-hidden", "false");
+
+      const top = Math.min(window.innerHeight - pop.offsetHeight - 16, rect.bottom + 8);
+      const left = Math.min(window.innerWidth - pop.offsetWidth - 16, Math.max(16, rect.left - 40));
+      pop.style.top = Math.max(58, top) + "px";
+      pop.style.left = left + "px";
+
+      const jump = pop.querySelector("[data-jump]");
+      jump.addEventListener("click", () => {
+        closePop();
+        document.querySelectorAll(".refs-list li").forEach((el) => el.classList.remove("ref-flash"));
+        li.classList.add("ref-flash");
+        setTimeout(() => li.classList.remove("ref-flash"), 2200);
+      });
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!pop.contains(e.target)) closePop();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePop();
   });
 }
 
@@ -399,7 +618,7 @@ function initTocSpy() {
         }
       });
     },
-    { rootMargin: "-20% 0px -65% 0px" }
+    { rootMargin: "-18% 0px -68% 0px" }
   );
 
   sections.forEach((sec) => observer.observe(sec));
@@ -408,13 +627,28 @@ function initTocSpy() {
 function initSearch() {
   const input = document.getElementById("doc-search");
   const counter = document.getElementById("search-count");
+  const prevBtn = document.getElementById("search-prev");
+  const nextBtn = document.getElementById("search-next");
   const root = document.getElementById("doc-body");
+  let hits = [];
+  let currentIdx = -1;
 
   function clearMarks() {
     root.querySelectorAll("mark.search-hit").forEach((m) => {
       m.replaceWith(document.createTextNode(m.textContent));
     });
     root.normalize();
+    hits = [];
+    currentIdx = -1;
+  }
+
+  function focusHit(index) {
+    if (!hits.length) return;
+    hits.forEach((h) => h.classList.remove("current-hit"));
+    currentIdx = (index + hits.length) % hits.length;
+    hits[currentIdx].classList.add("current-hit");
+    hits[currentIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+    counter.textContent = `${currentIdx + 1}/${hits.length}`;
   }
 
   function highlight(term) {
@@ -427,13 +661,12 @@ function initSearch() {
     const regex = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
-        const tag = node.parentElement ? node.parentElement.tagName : "";
-        if (["SCRIPT", "STYLE", "SVG", "TEXT", "TSPAN", "BUTTON", "INPUT"].includes(tag)) {
+        const parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (["SCRIPT", "STYLE", "BUTTON", "INPUT", "SELECT", "OPTION"].includes(parent.tagName)) {
           return NodeFilter.FILTER_REJECT;
         }
-        if (node.parentElement && node.parentElement.closest("svg")) {
-          return NodeFilter.FILTER_REJECT;
-        }
+        if (parent.closest("svg")) return NodeFilter.FILTER_REJECT;
         return regex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
       }
     });
@@ -441,7 +674,6 @@ function initSearch() {
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
 
-    let hits = 0;
     nodes.forEach((node) => {
       const frag = document.createDocumentFragment();
       let lastIdx = 0;
@@ -458,7 +690,6 @@ function initSearch() {
         mark.textContent = match[0];
         frag.appendChild(mark);
         lastIdx = match.index + match[0].length;
-        hits++;
       }
 
       if (lastIdx < text.length) {
@@ -467,14 +698,27 @@ function initSearch() {
       node.parentNode.replaceChild(frag, node);
     });
 
-    counter.textContent = hits > 0 ? `${hits} совп.` : "0";
-    const first = root.querySelector("mark.search-hit");
-    if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    hits = Array.from(root.querySelectorAll("mark.search-hit"));
+    if (hits.length) {
+      focusHit(0);
+    } else {
+      counter.textContent = "0";
+    }
   }
 
   let debounce;
   input.addEventListener("input", () => {
     clearTimeout(debounce);
-    debounce = setTimeout(() => highlight(input.value.trim()), 220);
+    debounce = setTimeout(() => highlight(input.value.trim()), 200);
   });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && hits.length) {
+      e.preventDefault();
+      focusHit(e.shiftKey ? currentIdx - 1 : currentIdx + 1);
+    }
+  });
+
+  prevBtn.addEventListener("click", () => focusHit(currentIdx - 1));
+  nextBtn.addEventListener("click", () => focusHit(currentIdx + 1));
 }
