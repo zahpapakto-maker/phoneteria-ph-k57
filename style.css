@@ -1,0 +1,844 @@
+/* === ЦВЕТОВЫЕ ТЕМЫ МЕДИЦИНСКОГО ТЕРМИНАЛА === */
+:root {
+  --bg: #050a0d;
+  --panel: #0a141a;
+  --panel-alt: #0d1a22;
+  --border: #173847;
+  --text: #d6eef5;
+  --muted: #7aa3b3;
+  --accent: #00e5ff;
+  --accent-dim: rgba(0, 229, 255, 0.12);
+  --ok: #00f0a8;
+  --warn: #ffb020;
+  --danger: #ff4261;
+  --glow: 0 0 14px rgba(0, 229, 255, 0.25);
+}
+
+body[data-theme="emerald"] {
+  --bg: #040b08;
+  --panel: #081711;
+  --panel-alt: #0c2018;
+  --border: #174934;
+  --text: #d4f5e5;
+  --muted: #76ad93;
+  --accent: #00ff9d;
+  --accent-dim: rgba(0, 255, 157, 0.12);
+  --glow: 0 0 14px rgba(0, 255, 157, 0.25);
+}
+
+body[data-theme="amber"] {
+  --bg: #0c0804;
+  --panel: #171008;
+  --panel-alt: #20160b;
+  --border: #4d3515;
+  --text: #fae8cf;
+  --muted: #b8986b;
+  --accent: #ffb020;
+  --accent-dim: rgba(255, 176, 32, 0.13);
+  --glow: 0 0 14px rgba(255, 176, 32, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 14px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 15% 10%, var(--accent-dim), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* Эффект CRT-сканлайнов */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+}
+
+/* === ЭКРАН ЗАГРУЗКИ === */
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  background: #030709;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.boot-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-box {
+  width: 100%;
+  max-width: 620px;
+  border: 1px solid var(--accent);
+  background: var(--panel);
+  padding: 22px;
+  box-shadow: var(--glow);
+}
+
+.boot-header {
+  color: var(--accent);
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.boot-log {
+  min-height: 155px;
+  font-size: 13px;
+  color: var(--text);
+  white-space: pre-wrap;
+  margin-bottom: 16px;
+}
+
+/* === УВЕДОМЛЕНИЕ === */
+.terminal-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1a070b;
+  border: 1px solid var(--danger);
+  color: #ffd6de;
+  padding: 12px 18px;
+  font-size: 13px;
+  z-index: 950;
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 18px rgba(255, 66, 97, 0.35);
+}
+
+.terminal-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === ОБОЛОЧКА ТЕРМИНАЛА === */
+.terminal-shell {
+  max-width: 1340px;
+  margin: 20px auto;
+  padding: 0 16px 40px;
+}
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--accent);
+  padding: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.top-left,
+.top-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.sys-title {
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  color: var(--text);
+}
+
+.badge.warn {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.clock {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* === ШАПКА ДОКУМЕНТА + ЭЭГ === */
+.hero-panel {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.hero-info,
+.biomonitor-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+
+.doc-kicker {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.hero-info h1 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  border-top: 1px dashed var(--border);
+  padding-top: 14px;
+}
+
+.meta-label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.meta-value {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.meta-value.accent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* БИОМОНИТОР */
+.biomonitor-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #040b0e;
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.biomonitor-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.live-tag {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+#eeg-canvas {
+  width: 100%;
+  height: 110px;
+  background: #020709;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.biomonitor-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.biomonitor-stats b {
+  color: var(--text);
+}
+
+.biomonitor-stats .ok {
+  color: var(--ok);
+}
+
+/* === РАБОЧАЯ ОБЛАСТЬ === */
+.workspace {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* САЙДБАР */
+.sidebar {
+  position: sticky;
+  top: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 16px;
+}
+
+.sidebar-title {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.nav-btn {
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 9px 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  border-color: var(--border);
+  background: var(--panel-alt);
+  color: var(--accent);
+}
+
+.nav-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sidebar-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.term-btn {
+  background: var(--panel-alt);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.term-btn:hover {
+  background: var(--accent-dim);
+}
+
+.term-btn.full {
+  width: 100%;
+}
+
+.sidebar-stamp {
+  border: 1px dashed var(--ok);
+  padding: 10px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stamp-ok {
+  color: var(--ok);
+  font-size: 14px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+/* === РАЗДЕЛЫ ДОКУМЕНТА === */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doc-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+
+.doc-section.hidden-sec {
+  display: none;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.sec-num {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  padding: 3px 9px;
+  font-size: 13px;
+}
+
+.section-header h2 {
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  color: #ffffff;
+}
+
+.doc-section p {
+  margin-bottom: 14px;
+}
+
+code {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  padding: 1px 6px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+/* KPI КАРТОЧКИ */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  padding: 14px;
+}
+
+.kpi-card.highlight {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.kpi-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.kpi-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* CALLOUT */
+.callout {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-dim);
+  padding: 14px 16px;
+}
+
+.callout-title {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* НЕЙРОБИОЛОГИЯ */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.step-card {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  padding: 16px;
+}
+
+.step-tag {
+  font-size: 11px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.step-card h3 {
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.step-card p {
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 0;
+}
+
+/* СПИСКИ */
+.term-list,
+.term-olist {
+  padding-left: 20px;
+  margin-bottom: 18px;
+}
+
+.term-list li,
+.term-olist li {
+  margin-bottom: 8px;
+}
+
+/* ТАБЛИЦЫ */
+.table-wrap {
+  overflow-x: auto;
+  margin: 18px 0;
+  border: 1px solid var(--border);
+}
+
+.table-caption {
+  background: var(--panel-alt);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: #071015;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.col-accent {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+/* ГРАФИК БАРОВ */
+.chart-box {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.chart-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.bar-track {
+  height: 14px;
+  background: #040a0d;
+  border: 1px solid var(--border);
+}
+
+.bar-fill {
+  height: 100%;
+}
+
+.bar-fill.danger { background: var(--danger); }
+.bar-fill.warn { background: var(--warn); }
+.bar-fill.ok { background: var(--ok); }
+
+.note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* КЛИНИЧЕСКИЕ СЛУЧАИ */
+.cases-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.case-card {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  padding: 18px;
+}
+
+.case-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.case-id {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.case-role {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status-pill {
+  font-size: 11px;
+  padding: 3px 9px;
+  font-weight: 700;
+  border: 1px solid;
+}
+
+.status-pill.ok {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+.status-pill.warn {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+
+.redacted {
+  background: #000000;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  padding: 1px 6px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+
+.redacted:hover {
+  background: var(--danger);
+  color: #000000;
+}
+
+.case-metrics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #060d11;
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.danger-txt { color: var(--danger); }
+.ok-txt { color: var(--ok); }
+.delta { margin-left: auto; color: var(--accent); font-weight: 700; }
+
+/* ПРЕДУПРЕЖДЕНИЕ */
+.alert-box {
+  border: 1px solid var(--warn);
+  background: rgba(255, 176, 32, 0.08);
+  color: #ffe3b0;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+/* ИСТОЧНИКИ И ПОДПИСЬ */
+.refs-box {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  padding: 16px;
+  margin: 18px 0;
+}
+
+.refs-title {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.refs-list {
+  padding-left: 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.refs-list li {
+  margin-bottom: 6px;
+}
+
+.signature-block {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  border-top: 2px solid var(--accent);
+  padding-top: 16px;
+  margin-top: 20px;
+}
+
+.sig-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sig-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.sig-hash {
+  text-align: right;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* === АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ === */
+@media (max-width: 960px) {
+  .hero-panel,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .kpi-grid,
+  .pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .meta-grid,
+  .kpi-grid,
+  .pipeline {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === РЕЖИМ ПЕЧАТИ / PDF === */
+@media print {
+  .crt-overlay,
+  .boot-screen,
+  .sidebar,
+  .biomonitor-card,
+  .terminal-toast {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .doc-section.hidden-sec {
+    display: block !important;
+  }
+
+  .workspace,
+  .hero-panel {
+    display: block;
+  }
+
+  .doc-section,
+  .hero-info,
+  .top-bar {
+    border: 1px solid #999;
+    background: #fff;
+    color: #000;
+    margin-bottom: 12px;
+  }
+}
