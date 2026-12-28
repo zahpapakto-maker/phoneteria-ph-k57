@@ -1,487 +1,919 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PH-NF-2057/17 // PHONETERIA MED-TERMINAL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Диссертация 3.1.17 — Deaymel (2057)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body data-theme="cyan">
-  <!-- Эффект CRT-сканлайнов поверх экрана -->
-  <div class="crt-overlay" aria-hidden="true"></div>
-
-  <!-- Экран загрузки медицинского терминала -->
-  <div id="boot-screen" class="boot-screen">
-    <div class="boot-box">
-      <div class="boot-header">PHONETERIA NEURO-OS v57.4 // ИНИЦИАЛИЗАЦИЯ</div>
-      <pre id="boot-log" class="boot-log"></pre>
-      <button id="skip-boot" class="term-btn">[ ПРОПУСТИТЬ ЗАГРУЗКУ ]</button>
+<body data-theme="terminal">
+  <header class="sys-bar">
+    <div class="sys-bar-left">
+      <span class="sys-code">АРХИВ 3.1.17</span>
+      <span class="sys-sep">/</span>
+      <span class="sys-file">diss_ketamine_ptsd_2057.med</span>
     </div>
-  </div>
-
-  <!-- Всплывающее системное уведомление -->
-  <div id="terminal-toast" class="terminal-toast" role="alert"></div>
-
-  <!-- Основной контейнер терминала -->
-  <div class="terminal-shell">
-    <!-- Верхняя системная панель -->
-    <header class="top-bar">
-      <div class="top-left">
-        <span class="status-dot"></span>
-        <span class="sys-title">PHONETERIA // MED-ARCHIVE NET</span>
-        <span class="badge">ДОКУМЕНТ № PH-NF-2057/17</span>
-      </div>
-      <div class="top-right">
-        <span class="badge warn">ГРИФ: ВНУТРЕННЕЕ ПОЛЬЗОВАНИЕ</span>
-        <span id="terminal-clock" class="clock">2057-00-00 00:00:00</span>
-      </div>
-    </header>
-
-    <!-- Шапка документа + живой ЭЭГ-монитор -->
-    <section class="hero-panel">
-      <div class="hero-info">
-        <div class="doc-kicker">ДИССЕРТАЦИОННАЯ РАБОТА // СПЕЦИАЛЬНОСТЬ 3.1.17</div>
-        <h1>Модуляция синаптической пластичности и деконструкция травматических энграмм при резистентном ПТСР с применением кетаминовых комплексов нового поколения</h1>
-        <div class="meta-grid">
-          <div class="meta-item">
-            <span class="meta-label">АВТОР:</span>
-            <span class="meta-value">Deaymel (бывший профессор, к.м.н. 3.1.17)</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">ПОДРАЗДЕЛЕНИЕ:</span>
-            <span class="meta-value">Нейрофармакологическое отделение отряда Phoneteria</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">НАУЧНЫЙ РУКОВОДИТЕЛЬ:</span>
-            <span class="meta-value">Отсутствует (независимое исследование)</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">ПРОТОКОЛ / ПРЕПАРАТ:</span>
-            <span class="meta-value accent">PH-K57 // Липо-РК57 (R-кетамин)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Живой ЭЭГ-монитор -->
-      <div class="biomonitor-card">
-        <div class="biomonitor-head">
-          <span>EEG-SYNC // BDNF-mTOR</span>
-          <span class="live-tag">● LIVE</span>
-        </div>
-        <canvas id="eeg-canvas" width="320" height="110"></canvas>
-        <div class="biomonitor-stats">
-          <div><span>РИТМ:</span> <b>ТЕТА-ГАММА</b></div>
-          <div><span>ДИССОЦИАЦИЯ:</span> <b class="ok">НИЗКАЯ (8.3%)</b></div>
-          <div><span>РЕМИССИЯ:</span> <b class="ok">83.3%</b></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Панель управления и навигация -->
-    <div class="workspace">
-      <aside class="sidebar">
-        <div class="sidebar-title">НАВИГАЦИЯ АРХИВА</div>
-        <nav class="nav-list">
-          <button class="nav-btn active" data-tab="all">[00] ВЕСЬ ДОКУМЕНТ</button>
-          <button class="nav-btn" data-tab="overview">[01] АКТУАЛЬНОСТЬ И ЦЕЛЬ</button>
-          <button class="nav-btn" data-tab="neuro">[02] НЕЙРОБИОЛОГИЯ</button>
-          <button class="nav-btn" data-tab="stats">[03] СТАТИСТИКА CAPS-5</button>
-          <button class="nav-btn" data-tab="cases">[04] КЛИНИЧЕСКИЕ СЛУЧАИ</button>
-          <button class="nav-btn" data-tab="safety">[05] РИСКИ И БЕЗОПАСНОСТЬ</button>
-          <button class="nav-btn" data-tab="conclusion">[06] ВЫВОДЫ И ИСТОЧНИКИ</button>
-        </nav>
-
-        <div class="sidebar-tools">
-          <div class="sidebar-title">СИСТЕМНЫЕ ФУНКЦИИ</div>
-          <button id="btn-theme" class="term-btn full">РЕЖИМ ЭКРАНА: CYAN</button>
-          <button id="btn-print" class="term-btn full">ЭКСПОРТ / ПЕЧАТЬ PDF</button>
-        </div>
-
-        <div class="sidebar-stamp">
-          <div>СТАТУС ФАЙЛА:</div>
-          <div class="stamp-ok">ГОТОВ К ЗАЩИТЕ</div>
-          <div class="stamp-sub">АРХИВ PHONETERIA // 2057</div>
-        </div>
-      </aside>
-
-      <!-- Контент диссертации -->
-      <main class="content">
-        <!-- РАЗДЕЛ 1 -->
-        <article class="doc-section" data-section="overview">
-          <div class="section-header">
-            <span class="sec-num">01</span>
-            <h2>АКТУАЛЬНОСТЬ И ЦЕЛЬ ИССЛЕДОВАНИЯ</h2>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="kpi-val">&gt; 58%</div>
-              <div class="kpi-desc">Доля резистентного ПТСР среди оперативного персонала к 2057 г.</div>
-            </div>
-            <div class="kpi-card highlight">
-              <div class="kpi-val">83.3%</div>
-              <div class="kpi-desc">Устойчивая 90-дневная ремиссия по протоколу PH-K57</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-val">19 сут.</div>
-              <div class="kpi-desc">Средний срок возврата к службе (против 165 суток в контроле)</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-val">0%</div>
-              <div class="kpi-desc">Зафиксированных случаев лекарственной зависимости</div>
-            </div>
-          </div>
-
-          <p>
-            К 2057 году классические протоколы терапии посттравматического стрессового расстройства
-            (СИОЗС и длительная когнитивно-поведенческая терапия) окончательно утратили эффективность
-            в условиях закрытых исследовательских и тактических комплексов. Высокая интенсивность
-            когнитивно-травматических нагрузок приводит к тому, что доля фармакорезистентного ПТСР среди
-            оперативного персонала превышает <strong>58%</strong>, а стандартная реабилитация занимает от 6 до 14 месяцев.
-          </p>
-
-          <div class="callout">
-            <div class="callout-title">// ЦЕЛЬ ИССЛЕДОВАНИЯ</div>
-            <p>
-              Оценить клиническую эффективность и профиль безопасности протокола таргетной
-              кетамин-ассистированной нейрокоррекции (<strong>PH-K57</strong>) для ускоренного
-              купирования симптомов ПТСР и восстановления когнитивной стабильности сотрудников.
-            </p>
-          </div>
-        </article>
-
-        <!-- РАЗДЕЛ 2 -->
-        <article class="doc-section" data-section="neuro">
-          <div class="section-header">
-            <span class="sec-num">02</span>
-            <h2>НЕЙРОБИОЛОГИЧЕСКАЯ БАЗА (МЕХАНИЗМ ДЕЙСТВИЯ)</h2>
-          </div>
-
-          <p>
-            В основе метода лежит фундаментальный нейробиологический механизм, подтверждённый в первой
-            четверти XXI века и модернизированный средствами нейрофармакологии 2050-х годов:
-          </p>
-
-          <div class="pipeline">
-            <div class="step-card">
-              <div class="step-tag">ЭТАП 01 // РЕЦЕПТОРНЫЙ УРОВЕНЬ</div>
-              <h3>Блокада NMDA-рецепторов и глутаматный каскад</h3>
-              <p>
-                Субанестетические дозы кетамина действуют как неконкурентный антагонист NMDA-рецепторов
-                на тормозных ГАМК-интернейронах медиальной префронтальной коры. Снятие торможения вызывает
-                контролируемый выброс глутамата и активацию AMPA-рецепторов.
-              </p>
-            </div>
-
-            <div class="step-card">
-              <div class="step-tag">ЭТАП 02 // СИНАПТИЧЕСКАЯ ПЛАСТИЧНОСТЬ</div>
-              <h3>Быстрый синаптогенез (BDNF / mTOR)</h3>
-              <p>
-                Активация AMPA запускает высвобождение нейротрофического фактора мозга (<strong>BDNF</strong>)
-                и сигнальный каскад <strong>mTOR</strong>. В течение 24–72 часов восстанавливаются дендритные
-                шипики и синаптические связи, разрушенные хронической гиперкортизолемией.
-              </p>
-            </div>
-
-            <div class="step-card">
-              <div class="step-tag">ЭТАП 03 // МОДЕРНИЗАЦИЯ 2057 ГОДА</div>
-              <h3>Таргетный комплекс «Липо-РК57»</h3>
-              <p>
-                Вместо рацемической смеси начала века в отделении Phoneteria применяется очищенный стереоизомер
-                <strong>R-кетамин (аркетамин)</strong> в липосомальной нанооболочке, обеспечивающей селективное
-                прохождение гематоэнцефалического барьера с минимальной диссоциацией.
-              </p>
-            </div>
-
-            <div class="step-card">
-              <div class="step-tag">ЭТАП 04 // КОГНИТИВНАЯ СЕЛЕКЦИЯ</div>
-              <h3>Окно реконсолидации памяти</h3>
-              <p>
-                Инфузия синхронизируется с ЭЭГ-нейроинтерфейсом в момент контролируемой реактивации
-                травматического воспоминания. В фазе высокой пластичности эмоциональный заряд энграммы
-                (гиперактивность миндалевидного тела) отсекается, при этом фактологическая память и боевые
-                навыки субъекта остаются нетронутыми.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <!-- РАЗДЕЛ 3 -->
-        <article class="doc-section" data-section="stats">
-          <div class="section-header">
-            <span class="sec-num">03</span>
-            <h2>МАТЕРИАЛЫ, МЕТОДЫ И СТАТИСТИКА</h2>
-          </div>
-
-          <p>
-            В исследовании приняли участие <strong>36 сотрудников</strong> (возраст 24–46 лет) с подтверждённым
-            резистентным ПТСР (исходный балл по клинической шкале <strong>CAPS-5</strong> — выше 45).
-            Пациенты распределены на три равные группы (<code>n = 12</code>):
-          </p>
-
-          <ul class="term-list">
-            <li><strong>Группа А (контроль):</strong> стандартная терапия (СИОЗС + психотерапия).</li>
-            <li><strong>Группа B:</strong> классический протокол инфузий рацемического кетамина (образца 2020-х гг.).</li>
-            <li><strong>Группа C (протокол PH-K57):</strong> таргетный <code>Липо-РК57</code> + направленная реконсолидация под ЭЭГ-мониторингом.</li>
-          </ul>
-
-          <div class="table-wrap">
-            <div class="table-caption">ТАБЛИЦА 1. ДИНАМИКА СИМПТОМОВ ПТСР (СРЕДНИЙ БАЛЛ CAPS-5) И СРОКИ РЕАБИЛИТАЦИИ</div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Показатель</th>
-                  <th>Группа А (Стандарт)</th>
-                  <th>Группа B (Рацемический)</th>
-                  <th class="col-accent">Группа C (PH-K57)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Исходный балл CAPS-5 (День 0)</td>
-                  <td>54,2</td>
-                  <td>55,8</td>
-                  <td class="col-accent">56,4</td>
-                </tr>
-                <tr>
-                  <td>Балл через 72 часа</td>
-                  <td>53,9</td>
-                  <td>36,1</td>
-                  <td class="col-accent">29,5</td>
-                </tr>
-                <tr>
-                  <td>Балл на 14-й день (после курса)</td>
-                  <td>49,4</td>
-                  <td>27,8</td>
-                  <td class="col-accent"><strong>18,2</strong></td>
-                </tr>
-                <tr>
-                  <td>Устойчивая ремиссия (90 дней)</td>
-                  <td>16,7%</td>
-                  <td>58,3%</td>
-                  <td class="col-accent"><strong>83,3%</strong></td>
-                </tr>
-                <tr>
-                  <td>Средний срок возврата к службе</td>
-                  <td>165 суток</td>
-                  <td>42 суток</td>
-                  <td class="col-accent"><strong>19 суток</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Визуальная шкала сравнения CAPS-5 на 14-й день -->
-          <div class="chart-box">
-            <div class="chart-title">ВИЗУАЛИЗАЦИЯ СНИЖЕНИЯ CAPS-5 НА 14-Е СУТКИ (ПОРОГ РЕМИССИИ &lt; 20)</div>
-            <div class="bar-row">
-              <span>Группа А (49.4)</span>
-              <div class="bar-track"><div class="bar-fill danger" style="width: 82%"></div></div>
-            </div>
-            <div class="bar-row">
-              <span>Группа B (27.8)</span>
-              <div class="bar-track"><div class="bar-fill warn" style="width: 46%"></div></div>
-            </div>
-            <div class="bar-row">
-              <span>Группа C (18.2)</span>
-              <div class="bar-track"><div class="bar-fill ok" style="width: 30%"></div></div>
-            </div>
-          </div>
-
-          <p class="note">
-            * Примечание: снижение показателя CAPS-5 ниже 20 баллов соответствует клинической ремиссии и допуску к стандартным задачам.
-          </p>
-        </article>
-
-        <!-- РАЗДЕЛ 4 -->
-        <article class="doc-section" data-section="cases">
-          <div class="section-header">
-            <span class="sec-num">04</span>
-            <h2>КЛИНИЧЕСКИЕ СЛУЧАИ (АРХИВ PHONETERIA)</h2>
-          </div>
-
-          <div class="cases-grid">
-            <!-- Случай 1 -->
-            <div class="case-card">
-              <div class="case-head">
-                <div>
-                  <span class="case-id">СЛУЧАЙ №1 // СУБЪЕКТ PH-014</span>
-                  <div class="case-role">Оперативник группы реагирования</div>
-                </div>
-                <span class="status-pill ok">ДОПУЩЕН К СЛУЖБЕ</span>
-              </div>
-
-              <div class="case-body">
-                <p>
-                  <strong>Анамнез:</strong> Острое тяжёлое ПТСР после 14-часовой изоляции в секторе
-                  <span class="redacted" title="Нажмите для проверки допуска">[ДАННЫЕ УДАЛЕНЫ]</span>
-                  при нарушении периметра. Выраженные флешбэки, гипервигильность, стойкая инсомния
-                  (сон менее 2,5 часов в сутки), вспышки агрессии.
-                </p>
-                <p>
-                  <strong>Терапия:</strong> 4 сеанса по протоколу <code>PH-K57</code> (интервал 72 часа)
-                  с прицельной деактивацией триггерных стимулов (акустический спектр тревоги).
-                </p>
-                <p>
-                  <strong>Результат:</strong> После 2-го сеанса ночные кошмары купированы полностью.
-                  Оперативник прошёл переаттестацию и возвращён в строй на 21-е сутки; рецидивов в течение
-                  4 месяцев не зафиксировано.
-                </p>
-              </div>
-
-              <div class="case-metrics">
-                <div>CAPS-5 ДО: <strong class="danger-txt">62</strong></div>
-                <div>→</div>
-                <div>CAPS-5 ПОСЛЕ: <strong class="ok-txt">17</strong></div>
-                <div class="delta">(-72.6%)</div>
-              </div>
-            </div>
-
-            <!-- Случай 2 -->
-            <div class="case-card">
-              <div class="case-head">
-                <div>
-                  <span class="case-id">СЛУЧАЙ №2 // СУБЪЕКТ PH-029</span>
-                  <div class="case-role">Сотрудник исследовательского крыла</div>
-                </div>
-                <span class="status-pill warn">НАБЛЮДЕНИЕ ЗАВЕРШЕНО</span>
-              </div>
-
-              <div class="case-body">
-                <p>
-                  <strong>Анамнез:</strong> Хроническое ПТСР с диссоциативными эпизодами и выраженной
-                  ангедонией после инцидента с когнитивно-агрессивным объектом
-                  <span class="redacted" title="Нажмите для проверки допуска">[КЛАССИФИКАЦИЯ СКРЫТА]</span>.
-                  Две предыдущие линии антидепрессантов эффекта не дали.
-                </p>
-                <p>
-                  <strong>Терапия:</strong> Расширенный курс — 6 сеансов <code>PH-K57</code> в комбинации с
-                  низкочастотной транскраниальной магнитной стимуляцией (ТМС) в пике экспрессии BDNF.
-                </p>
-                <p>
-                  <strong>Результат:</strong> Устранены панические атаки, восстановлена концентрация внимания.
-                  Зафиксирован временный побочный эффект: умеренное эмоциональное притупление, полностью
-                  регрессировавшее через 10 суток после завершения курса.
-                </p>
-              </div>
-
-              <div class="case-metrics">
-                <div>CAPS-5 ДО: <strong class="danger-txt">54</strong></div>
-                <div>→</div>
-                <div>CAPS-5 ПОСЛЕ: <strong class="ok-txt">21</strong></div>
-                <div class="delta">(-61.1%)</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- РАЗДЕЛ 5 -->
-        <article class="doc-section" data-section="safety">
-          <div class="section-header">
-            <span class="sec-num">05</span>
-            <h2>ОЦЕНКА РИСКОВ И ПРОФИЛЬ БЕЗОПАСНОСТИ</h2>
-          </div>
-
-          <div class="alert-box">
-            <strong>⚠ ОГРАНИЧЕНИЕ ПРОТОКОЛА:</strong> Превышение лимита в 6 последовательных циклов
-            повышает риск аффективного уплощения. Самостоятельный доступ персонала к препарату
-            <code>Липо-РК57</code> категорически запрещён регламентом безопасности Phoneteria.
-          </div>
-
-          <div class="table-wrap">
-            <div class="table-caption">ТАБЛИЦА 2. ЧАСТОТА НЕЖЕЛАТЕЛЬНЫХ ЯВЛЕНИЙ В ГРУППАХ B И C</div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Нежелательное явление</th>
-                  <th>Группа B (Рацемический)</th>
-                  <th class="col-accent">Группа C (PH-K57)</th>
-                  <th>Способ купирования</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Выраженная диссоциация / дереализация</td>
-                  <td>66,7%</td>
-                  <td class="col-accent"><strong>8,3%</strong></td>
-                  <td>Коррекция скорости инфузии</td>
-                </tr>
-                <tr>
-                  <td>Транзиторный подъём АД (&gt; 150/95)</td>
-                  <td>33,3%</td>
-                  <td class="col-accent"><strong>16,7%</strong></td>
-                  <td>Мониторинг, при необходимости альфа-2-агонисты</td>
-                </tr>
-                <tr>
-                  <td>Временное эмоциональное притупление</td>
-                  <td>8,3%</td>
-                  <td class="col-accent"><strong>16,7%</strong></td>
-                  <td>Ограничение курса (не более 6 сеансов)</td>
-                </tr>
-                <tr>
-                  <td>Признаки лекарственной зависимости</td>
-                  <td>0%</td>
-                  <td class="col-accent"><strong>0%</strong></td>
-                  <td>Строго стационарное введение под контролем</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <!-- РАЗДЕЛ 6 -->
-        <article class="doc-section" data-section="conclusion">
-          <div class="section-header">
-            <span class="sec-num">06</span>
-            <h2>ВЫВОДЫ И СПИСОК ИСТОЧНИКОВ</h2>
-          </div>
-
-          <ol class="term-olist">
-            <li>
-              <strong>Эффективность подтверждена:</strong> протокол <code>PH-K57</code> обеспечивает
-              клиническую ремиссию у <strong>83,3%</strong> пациентов с резистентным ПТСР и сокращает сроки
-              возврата персонала к работе более чем в 8 раз по сравнению со стандартной терапией.
-            </li>
-            <li>
-              <strong>Преимущество таргетной формы:</strong> использование липосомального R-кетамина снижает
-              частоту тяжёлой диссоциации в 8 раз при сохранении высокого нейропластического потенциала (BDNF/mTOR).
-            </li>
-            <li>
-              <strong>Ограничения протокола:</strong> превышение порога в 6 циклов повышает риск временного
-              аффективного уплощения; введение допускается только под стационарным ЭЭГ-контролем.
-            </li>
-            <li>
-              <strong>Рекомендация:</strong> утвердить протокол <code>PH-K57</code> в качестве базового стандарта
-              экстренной нейрореабилитации в Нейрофармакологическом отделении отряда Phoneteria.
-            </li>
-          </ol>
-
-          <div class="refs-box">
-            <div class="refs-title">// СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ</div>
-            <ol class="refs-list">
-              <li><em>Duman R. S., Aghajanian G. K.</em> Synaptic dysfunction in depression and stress: potential therapeutic targets // Science. — 2012. — Vol. 338.</li>
-              <li><em>Feder A. et al.</em> A Randomized Controlled Trial of Repeated Ketamine Administration for Chronic Posttraumatic Stress Disorder // American Journal of Psychiatry. — 2021. — Vol. 178(2).</li>
-              <li><em>Корсаков В. И., Лин Ч.</em> Нанокапсулированные стереоизомеры аркетамина в коррекции когнитивных травм // Вестник прикладной нейрофармакологии. — 2049. — № 4.</li>
-              <li><em>Внутренний регламент отряда Phoneteria № 12-Б:</em> «Стандарты психофизиологического допуска персонала после контакта с факторами высокого риска». — 2055.</li>
-            </ol>
-          </div>
-
-          <footer class="signature-block">
-            <div>
-              <div class="sig-label">ЭЛЕКТРОННАЯ ПОДПИСЬ ИССЛЕДОВАТЕЛЯ:</div>
-              <div class="sig-name">Deaymel // бывший профессор, к.м.н. (3.1.17)</div>
-            </div>
-            <div class="sig-hash">
-              <div>CHECKSUM: PH57-9F4A-K57E-3117</div>
-              <div>STATUS: VERIFIED // PHONETERIA MED-NET</div>
-            </div>
-          </footer>
-        </article>
-      </main>
+    <div class="sys-bar-right">
+      <label class="search-wrap" aria-label="Поиск по документу">
+        <input type="text" id="doc-search" placeholder="Поиск по тексту..." autocomplete="off">
+        <span id="search-count" class="search-count"></span>
+      </label>
+      <button type="button" id="theme-toggle" class="bar-btn">Режим: Терминал</button>
+      <button type="button" id="print-btn" class="bar-btn">Печать</button>
     </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc-panel">
+      <div class="toc-head">Оглавление</div>
+      <nav id="toc-nav" class="toc-nav">
+        <a href="#sec-meta" class="toc-link active">Титульные данные</a>
+        <a href="#sec-abstract" class="toc-link">Аннотация и сокращения</a>
+        <a href="#sec-1" class="toc-link">1. Введение и актуальность</a>
+        <a href="#sec-2" class="toc-link">2. Нейроанатомия ПТСР</a>
+        <a href="#sec-3" class="toc-link">3. Нейрофармакология кетамина</a>
+        <a href="#sec-4" class="toc-link">4. Материалы и методы</a>
+        <a href="#sec-5" class="toc-link">5. Результаты исследования</a>
+        <a href="#sec-6" class="toc-link">6. Клинические наблюдения</a>
+        <a href="#sec-7" class="toc-link">7. Безопасность и гемодинамика</a>
+        <a href="#sec-8" class="toc-link">8. Обсуждение и выводы</a>
+        <a href="#sec-refs" class="toc-link">Список литературы</a>
+      </nav>
+
+      <div class="toc-meta">
+        <div>Шифр: 3.1.17</div>
+        <div>МКБ-11: 6B40</div>
+        <div>Выборка: N = 108</div>
+        <div>Год: 2057</div>
+      </div>
+    </aside>
+
+    <main class="document" id="doc-body">
+      <section id="sec-meta" class="doc-block title-block">
+        <div class="doc-kicker">Нейрофармакологическое отделение отряда Phoneteria</div>
+        <div class="doc-type">Диссертационное исследование // Специальность 3.1.17 «Психиатрия и наркология»</div>
+        <h1>Клинико-нейробиологическое обоснование применения стереоселективных форм кетамина и направленной реконсолидации памяти в терапии фармакорезистентного посттравматического стрессового расстройства</h1>
+
+        <dl class="meta-table">
+          <div class="meta-row">
+            <dt>Автор</dt>
+            <dd>Deaymel</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Учёная степень и звание</dt>
+            <dd>Кандидат медицинских наук (3.1.17), бывший профессор</dd>
+          </div>
+          <div class="meta-row">
+            <dt>База исследования</dt>
+            <dd>Нейрофармакологическое отделение отряда Phoneteria</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Научный руководитель</dt>
+            <dd>Отсутствует (независимая исследовательская работа)</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Нозология</dt>
+            <dd>Посттравматическое стрессовое расстройство (МКБ-11: 6B40), фармакорезистентное течение</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Год завершения</dt>
+            <dd>2057</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="sec-abstract" class="doc-block">
+        <h2>Аннотация и список сокращений</h2>
+        <p>
+          Работа посвящена оценке клинической эффективности, нейровизуализационных коррелятов и профиля безопасности субанестетической глутаматергической терапии при хроническом фармакорезистентном посттравматическом стрессовом расстройстве (ПТСР). В рандомизированном двойном слепом сравнительном исследовании (N = 108) сопоставлены три стратегии: активный контроль (мидазолам + базовая когнитивно-поведенческая терапия), стандартный инфузионный курс рацемического (R,S)-кетамина и модифицированный протокол пролонгированного введения липосомального (R)-кетамина (аркетамина) в окне контролируемой реактивации травматической памяти.
+        </p>
+        <p>
+          К 14-м суткам терапии среднее снижение суммарного балла по шкале CAPS-5 составило 8,3 балла в группе контроля, 24,7 балла в группе рацемического кетамина (p &lt; 0,001) и 34,4 балла в группе стереоселективного протокола с реконсолидацией (p &lt; 0,001 по сравнению с обеими группами). Клинический ответ сопровождался нормализацией нисходящей функциональной связности между вентромедиальной префронтальной корой и базолатеральным комплексом миндалины по данным фМРТ покоя, а также повышением концентрации сывороточного BDNF. Применение пролонгированной формы (R)-кетамина позволило снизить пиковую выраженность диссоциативных явлений по шкале CADSS на 68,5% по сравнению с рацематом без потери антитравматического эффекта.
+        </p>
+
+        <div class="abbr-grid">
+          <div><b>ПТСР</b> — посттравматическое стрессовое расстройство</div>
+          <div><b>вмПФК (vmPFC)</b> — вентромедиальная префронтальная кора</div>
+          <div><b>дППК (dACC)</b> — дорсальная передняя поясная кора</div>
+          <div><b>БЛА (BLA)</b> — базолатеральный комплекс миндалины</div>
+          <div><b>ГГН</b> — гипоталамо-гипофизарно-надпочечниковая ось</div>
+          <div><b>СИОЗС</b> — селективные ингибиторы обратного захвата серотонина</div>
+          <div><b>NMDA / AMPA</b> — ионотропные глутаматные рецепторы</div>
+          <div><b>BDNF</b> — нейротрофический фактор мозга</div>
+          <div><b>mTORC1</b> — мишень рапамицина млекопитающих (комплекс 1)</div>
+          <div><b>CAPS-5</b> — клиническая шкала оценки ПТСР для DSM-5</div>
+          <div><b>MADRS</b> — шкала оценки депрессии Монтгомери — Асберга</div>
+          <div><b>CADSS</b> — шкала оценки диссоциативных состояний</div>
+        </div>
+      </section>
+
+      <section id="sec-1" class="doc-block">
+        <h2>1. Введение и актуальность проблемы</h2>
+        <p>
+          Посттравматическое стрессовое расстройство остаётся одной из наиболее тяжёлых и терапевтически инертных патологий в структуре непсихотических психических расстройств. Несмотря на внедрение уточнённых диагностических критериев МКБ-11 (разделение на классическое ПТСР 6B40 и комплексное ПТСР 6B41) и стандартизацию травма-фокусированной психотерапии, значительная доля пациентов не достигает устойчивой ремиссии. По данным метаанализов первой половины XXI века, монотерапия препаратами первой линии — селективными ингибиторами обратного захвата серотонина (сертралин, пароксетин) и ингибиторами обратного захвата серотонина и норадреналина (венлафаксин) — обеспечивает клинически значимый ответ лишь у 40–58% больных, тогда как полная ремиссия фиксируется не более чем в 20–30% случаев.
+        </p>
+        <p>
+          Принципиальным ограничением моноаминергических препаратов является длительный латентный период развития терапевтического действия (от 6 до 12 недель), высокая частота досрочного прекращения лечения из-за нежелательных явлений и низкая эффективность в отношении кластера интрузивных воспоминаний и ночных кошмаров. В свою очередь, методы экспозиционной психотерапии (PE, CPT, EMDR) демонстрируют высокий процент отсева (до 35–42%), поскольку у пациентов с выраженной гипервозбудимостью и эмоциональной дисрегуляцией сама реактивация травматического материала провоцирует диссоциативный срыв или паническую реакцию, препятствующую угасанию условного страха.
+        </p>
+        <p>
+          Накопленные за период 2014–2054 гг. нейробиологические данные свидетельствуют о том, что хроническое ПТСР следует рассматривать не как изолированный дефицит моноаминов, а как расстройство синаптической связности. Хроническая дисрегуляция стрессовых систем ведёт к ретракции апикальных дендритов и потере дендритных шипиков в пирамидных нейронах префронтальной коры и гиппокампа при одновременной гипертрофии синаптических контактов в базолатеральном комплексе миндалевидного тела. Данный структурный дисбаланс объясняет устойчивость патологических энграмм страха и неспособность коры осуществлять тормозной контроль над подкорковыми структурами.
+        </p>
+        <p>
+          В связи с этим центральным направлением современной нейрофармакологии стало изучение быстродействующих модуляторов глутаматергической передачи, прежде всего субанестетических доз кетамина и его оптических изомеров. После первых рандомизированных исследований рацемического кетамина при ПТСР (Feder et al., 2014, 2021) и последующих работ по раздельному применению эскетамина и аркетамина (2025–2048 гг.) сохраняется ряд нерешённых клинических задач: кратковременность ремиссии после стандартного курса (медиана удержания эффекта 27–38 суток), выраженность острых психотомиметических и диссоциативных реакций, а также отсутствие стандартизированных протоколов сочетанного применения кетамина в физиологическом окне реконсолидации памяти.
+        </p>
+
+        <h3>Цель и задачи исследования</h3>
+        <p>
+          <strong>Цель работы</strong> — разработать и клинически верифицировать протокол стереоселективной глутаматергической модуляции на основе пролонгированного (R)-кетамина, синхронизированного с контролируемой реконсолидацией травматической памяти, у пациентов с фармакорезистентным ПТСР.
+        </p>
+        <ol class="doc-olist">
+          <li>Оценить динамику тяжести ПТСР по шкале CAPS-5 (в целом и по кластерам B, C, D, E) в течение 90 суток наблюдения в сравнении с рацемическим кетамином и активным контролем.</li>
+          <li>Сопоставить нейровизуализационные изменения (функциональная связность вмПФК — миндалина по данным фМРТ покоя) и динамику сывороточного BDNF с выраженностью клинического ответа.</li>
+          <li>Изучить влияние пролонгированной липосомальной доставки (R)-кетамина на фармакокинетический профиль, гемодинамику и тяжесть острой диссоциации по шкале CADSS.</li>
+          <li>Определить клинические предикторы ответа, ограничения метода и регламент безопасного стационарного применения.</li>
+        </ol>
+      </section>
+
+      <section id="sec-2" class="doc-block">
+        <h2>2. Нейроанатомия и патофизиология ПТСР</h2>
+        <p>
+          Патогенез посттравматического стрессового расстройства базируется на дисфункции фронто-лимбической и паралимбической нейронных сетей, отвечающих за оценку угрозы, контекстуальную привязку воспоминаний, вегетативную регуляцию и угасание условно-рефлекторного страха. Ключевую роль играет нарушение взаимодействия внутри триады «вентромедиальная префронтальная кора — миндалевидное тело — гиппокамп», дополняемое гиперреактивностью дорсальной передней поясной коры, передней доли островка и норадренергических ядер ствола мозга.
+        </p>
+
+        <div class="interactive-panel">
+          <div class="panel-bar">
+            <span class="panel-title">Рисунок 1. Медиальный сагиттальный срез головного мозга: ключевые узлы патогенеза ПТСР и мишени кетамина</span>
+            <span class="panel-hint">Нажмите на структуру на схеме или в списке для просмотра нейробиологических данных</span>
+          </div>
+
+          <div class="brain-grid">
+            <div class="svg-stage">
+              <svg id="brain-svg" viewBox="0 0 620 430" role="img" aria-label="Схема строения головного мозга при ПТСР">
+                <defs>
+                  <pattern id="med-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="620" height="430" fill="url(#med-grid)"/>
+
+                <path class="brain-outline" d="M 108 246 C 84 224, 72 184, 86 140 C 102 88, 152 46, 224 34 C 296 22, 386 28, 452 62 C 508 92, 544 148, 536 212 C 530 256, 496 288, 444 294 C 414 298, 392 288, 376 284 C 350 280, 326 292, 304 292 C 276 292, 248 278, 212 276 C 170 274, 134 268, 108 246 Z"/>
+
+                <path class="brain-sulci" d="M 164 68 C 194 96, 186 124, 216 138 M 248 44 C 266 78, 258 106, 288 122 M 332 42 C 324 80, 344 102, 366 116 M 416 66 C 392 98, 408 124, 434 136 M 478 116 C 446 142, 450 176, 480 194 M 488 228 C 454 236, 436 254, 418 276"/>
+
+                <path class="brain-callosum" d="M 192 184 C 206 142, 266 126, 338 134 C 384 139, 414 162, 418 186 C 402 186, 384 168, 342 162 C 282 154, 228 164, 212 194 Z"/>
+
+                <path class="brain-stem" d="M 304 252 C 292 276, 286 306, 294 338 C 300 364, 306 388, 314 408 L 352 408 C 348 378, 346 346, 356 318 C 362 298, 364 274, 354 254 Z"/>
+
+                <path class="brain-cerebellum" d="M 366 286 C 402 278, 456 284, 474 316 C 488 340, 474 374, 436 386 C 402 396, 368 380, 358 352 C 350 328, 354 300, 366 286 Z"/>
+                <path class="brain-sulci" d="M 374 314 C 406 308, 444 314, 464 328 M 368 336 C 404 332, 444 338, 462 350 M 374 358 C 404 356, 436 362, 448 370"/>
+
+                <path class="brain-thalamus" d="M 278 184 C 304 168, 352 170, 368 194 C 378 210, 366 232, 338 238 C 308 244, 276 232, 268 210 C 264 198, 268 190, 278 184 Z"/>
+
+                <g class="brain-node active" data-region="vmpfc" tabindex="0">
+                  <path d="M 96 164 C 102 134, 134 120, 174 134 C 194 142, 198 176, 186 210 C 174 242, 146 254, 118 242 C 94 230, 90 194, 96 164 Z"/>
+                  <text x="136" y="192">вмПФК</text>
+                </g>
+
+                <g class="brain-node" data-region="dacc" tabindex="0">
+                  <path d="M 178 128 C 216 94, 288 86, 352 104 C 362 114, 356 128, 342 128 C 284 114, 226 120, 196 150 C 184 148, 174 138, 178 128 Z"/>
+                  <text x="272" y="114">дППК</text>
+                </g>
+
+                <g class="brain-node" data-region="insula" tabindex="0">
+                  <ellipse cx="234" cy="214" rx="28" ry="18"/>
+                  <text x="234" y="218">Островок</text>
+                </g>
+
+                <g class="brain-node" data-region="amygdala" tabindex="0">
+                  <circle cx="264" cy="264" r="19"/>
+                  <text x="264" y="268">БЛА</text>
+                </g>
+
+                <g class="brain-node" data-region="hippocampus" tabindex="0">
+                  <path d="M 284 266 C 312 276, 356 266, 384 236 C 400 218, 404 196, 392 184 C 380 184, 376 208, 362 224 C 340 248, 308 252, 286 248 Z"/>
+                  <text x="358" y="256">Гиппокамп</text>
+                </g>
+
+                <g class="brain-node" data-region="hpa" tabindex="0">
+                  <path d="M 250 228 C 266 226, 286 232, 294 244 C 284 252, 270 256, 260 248 L 252 272 C 244 274, 238 266, 244 254 Z"/>
+                  <text x="224" y="252">ГГН</text>
+                </g>
+
+                <g class="brain-node" data-region="lc" tabindex="0">
+                  <circle cx="334" cy="312" r="13"/>
+                  <text x="334" y="316">LC</text>
+                </g>
+
+                <path class="pathway-inhibit" d="M 178 214 Q 214 254 244 260" marker-end="url(#arr-inh)"/>
+                <path class="pathway-excite" d="M 272 246 Q 282 182 274 128"/>
+                <path class="pathway-excite" d="M 326 302 Q 294 286 280 272"/>
+
+                <text x="16" y="408" class="svg-legend">Сплошная линия: нисходящее торможение (вмПФК → БЛА, снижено при ПТСР)  |  Пунктир: восходящая активация угрозы</text>
+              </svg>
+            </div>
+
+            <div class="brain-info">
+              <div class="region-tabs" id="region-tabs">
+                <button type="button" class="reg-btn active" data-region="vmpfc">вмПФК</button>
+                <button type="button" class="reg-btn" data-region="amygdala">Миндалина</button>
+                <button type="button" class="reg-btn" data-region="hippocampus">Гиппокамп</button>
+                <button type="button" class="reg-btn" data-region="dacc">дППК</button>
+                <button type="button" class="reg-btn" data-region="insula">Островок</button>
+                <button type="button" class="reg-btn" data-region="hpa">Ось ГГН</button>
+                <button type="button" class="reg-btn" data-region="lc">Голубое пятно</button>
+              </div>
+              <div id="region-detail" class="region-detail"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Структурно-функциональный дисбаланс при хроническом течении</h3>
+        <p>
+          Морфометрические исследования высокого разрешения (3T и 7T МРТ) подтверждают двунаправленный характер нейропластических изменений при длительном ПТСР. В вентромедиальной префронтальной коре (поля Бродмана 10, 11, 25, 32) и полях CA1/CA3 гиппокампа избыточная внесинаптическая глутаматная стимуляция на фоне дисфункции астроцитарного транспортера EAAT2 вызывает эксайтотоксичность и редукцию плотности синапсов (потеря до 15–22% дендритных шипиков). Вследствие этого нарушается способность гиппокампа дифференцировать безопасный текущий контекст от травматического прошлого (феномен сверхгенерализации страха).
+        </p>
+        <p>
+          Противоположный процесс наблюдается в базолатеральной миндалине (БЛА): хронический стресс индуцирует здесь избыточный рост дендритных ветвлений и усиление долговременной потенциации (LTP), закрепляя патологическую реактивность на нейтральные стимулы. Интегрирующую роль в поддержании симптомов гипервозбудимости играет голубое пятно (locus coeruleus): его тоническая гиперактивация поддерживает повышенный уровень норадреналина в префронтальной коре и спинномозговой жидкости, что клинически проявляется стойкой инсомнией, прерыванием REM-фазы сна и выраженной стартл-реакцией.
+        </p>
+      </section>
+
+      <section id="sec-3" class="doc-block">
+        <h2>3. Нейрофармакология кетамина и стереоселективные механизмы</h2>
+        <p>
+          Кетамин представляет собой производное арилциклогексиламина с хиральным центром, существующее в виде двух оптических изомеров: (S)-кетамина (эскетамина) и (R)-кетамина (аркетамина). Традиционная рацемическая смесь содержит оба энантиомера в соотношении 1:1. Несмотря на то, что сродство (S)-изомера к фенциклидиновому сайту NMDA-рецепторов в 3–4 раза выше, чем у (R)-изомера, доклинические и клинические исследования 2020–2040-х годов показали, что именно (R)-кетамин и его активный метаболит (2R,6R)-гидроксиноркетамин (HNK) обеспечивают более продолжительный синаптогенез при существенно меньшем риске психотомиметических эффектов и лекарственного злоупотребления.
+        </p>
+
+        <div class="interactive-panel">
+          <div class="panel-bar">
+            <span class="panel-title">Рисунок 2. Синаптический и внутриклеточный каскад действия кетамина (глутаматергический синапс V слоя вмПФК)</span>
+            <div class="state-switch">
+              <button type="button" class="state-btn active" data-syn="ptsd">Состояние при ПТСР</button>
+              <button type="button" class="state-btn" data-syn="ketamine">После инфузии (24–72 ч)</button>
+            </div>
+          </div>
+
+          <div class="synapse-wrap">
+            <svg id="synapse-svg" viewBox="0 0 820 360" role="img" aria-label="Схема глутаматергического синапса и каскада BDNF-mTORC1">
+              <rect width="820" height="360" fill="none"/>
+
+              <g class="syn-gaba">
+                <rect x="24" y="28" width="210" height="110" rx="3" class="cell-box"/>
+                <text x="38" y="50" class="syn-head">ГАМК-интернейрон (PV+ / SST+)</text>
+                <text x="38" y="72" class="syn-sub">Тоническое торможение пирамидного нейрона</text>
+                <rect x="44" y="88" width="168" height="34" rx="2" class="rec-box" id="nmda-box"/>
+                <text x="128" y="109" text-anchor="middle" class="syn-label" id="nmda-text">NMDA-рецептор: АКТИВЕН</text>
+              </g>
+
+              <path id="gaba-arrow" d="M 234 84 L 296 84" class="syn-arrow"/>
+              <text x="265" y="74" text-anchor="middle" class="syn-mini" id="gaba-label">ГАМК ↑</text>
+
+              <g class="syn-pre">
+                <path d="M 304 28 L 516 28 L 516 116 C 516 138, 472 146, 410 146 C 348 146, 304 138, 304 116 Z" class="cell-box"/>
+                <text x="410" y="50" text-anchor="middle" class="syn-head">Пресинаптическая терминаль</text>
+                <text x="410" y="70" text-anchor="middle" class="syn-sub" id="glu-state">Выброс глутамата снижен / дизрегуляция</text>
+                <g id="glu-vesicles">
+                  <circle cx="352" cy="108" r="9" class="vesicle"/>
+                  <circle cx="390" cy="116" r="9" class="vesicle"/>
+                  <circle cx="430" cy="116" r="9" class="vesicle"/>
+                  <circle cx="468" cy="108" r="9" class="vesicle"/>
+                </g>
+                <g id="glu-burst" opacity="0.25">
+                  <circle cx="366" cy="158" r="3.5" class="glu-dot"/>
+                  <circle cx="392" cy="166" r="3.5" class="glu-dot"/>
+                  <circle cx="410" cy="158" r="3.5" class="glu-dot"/>
+                  <circle cx="428" cy="168" r="3.5" class="glu-dot"/>
+                  <circle cx="452" cy="160" r="3.5" class="glu-dot"/>
+                  <text x="530" y="166" class="syn-mini">Глутаматный всплеск</text>
+                </g>
+              </g>
+
+              <g class="syn-post">
+                <path d="M 270 194 C 270 182, 336 178, 410 178 C 484 178, 550 182, 550 194 L 550 338 L 270 338 Z" class="cell-box"/>
+                <text x="410" y="200" text-anchor="middle" class="syn-head">Постсинаптический дендритный шипик (вмПФК)</text>
+
+                <rect x="296" y="170" width="84" height="22" rx="2" class="rec-box" id="ampa-box"/>
+                <text x="338" y="185" text-anchor="middle" class="syn-mini">AMPA</text>
+
+                <rect x="440" y="170" width="84" height="22" rx="2" class="rec-box" id="vgcc-box"/>
+                <text x="482" y="185" text-anchor="middle" class="syn-mini">L-VGCC (Ca2+)</text>
+
+                <rect x="294" y="218" width="104" height="32" rx="2" class="cascade-box" id="bdnf-box"/>
+                <text x="346" y="238" text-anchor="middle" class="syn-mini">BDNF → TrkB</text>
+
+                <rect x="422" y="218" width="104" height="32" rx="2" class="cascade-box" id="erk-box"/>
+                <text x="474" y="238" text-anchor="middle" class="syn-mini">PI3K/Akt · ERK</text>
+
+                <rect x="332" y="274" width="156" height="44" rx="2" class="cascade-box" id="mtor-box"/>
+                <text x="410" y="294" text-anchor="middle" class="syn-label">mTORC1 → p70S6K</text>
+                <text x="410" y="310" text-anchor="middle" class="syn-mini" id="protein-text">Синтез PSD-95, GluA1: ПОДАВЛЕН</text>
+
+                <path d="M 338 192 L 338 218" class="syn-arrow-thin"/>
+                <path d="M 482 192 L 482 218" class="syn-arrow-thin"/>
+                <path d="M 398 234 L 422 234" class="syn-arrow-thin"/>
+                <path d="M 410 250 L 410 274" class="syn-arrow-thin"/>
+              </g>
+
+              <g class="syn-morph">
+                <rect x="580" y="28" width="216" height="310" rx="3" class="cell-box"/>
+                <text x="688" y="52" text-anchor="middle" class="syn-head">Морфология дендрита</text>
+                <text x="688" y="72" text-anchor="middle" class="syn-sub" id="morph-title">Атрофия шипиков (ПТСР)</text>
+
+                <line x1="688" y1="96" x2="688" y2="286" stroke="currentColor" stroke-width="6" stroke-opacity="0.35"/>
+
+                <g id="spines-base">
+                  <path d="M 688 134 L 664 128" class="spine-stem"/><circle cx="660" cy="127" r="4" class="spine-head"/>
+                  <path d="M 688 212 L 712 206" class="spine-stem"/><circle cx="716" cy="205" r="4" class="spine-head"/>
+                </g>
+
+                <g id="spines-new" opacity="0.12">
+                  <path d="M 688 112 L 716 102" class="spine-stem-hi"/><circle cx="721" cy="100" r="6" class="spine-head-hi"/>
+                  <path d="M 688 158 L 720 152" class="spine-stem-hi"/><circle cx="726" cy="151" r="6.5" class="spine-head-hi"/>
+                  <path d="M 688 178 L 656 172" class="spine-stem-hi"/><circle cx="650" cy="171" r="6" class="spine-head-hi"/>
+                  <path d="M 688 238 L 658 232" class="spine-stem-hi"/><circle cx="652" cy="231" r="6.5" class="spine-head-hi"/>
+                  <path d="M 688 258 L 718 252" class="spine-stem-hi"/><circle cx="724" cy="251" r="6" class="spine-head-hi"/>
+                </g>
+
+                <text x="688" y="314" text-anchor="middle" class="syn-mini" id="morph-stat">Плотность: -21% от нормы</text>
+              </g>
+            </svg>
+            <div id="syn-caption" class="syn-caption"></div>
+          </div>
+        </div>
+
+        <h3>Ключевые звенья молекулярного действия и окно реконсолидации</h3>
+        <p>
+          В субанестетических концентрациях (плазменный пик 120–240 нг/мл) кетамин селективно блокирует открытые NMDA-каналы преимущественно на быстроразряжающихся ГАМК-ергических интернейронах. Ослабление тормозного входа приводит к кратковременному контролируемому выбросу глутамата в синаптическую щель и деполяризации постсинаптической мембраны через AMPA-рецепторы. Последующий вход ионов кальция через потенциал-зависимые каналы L-типа запускает экзоцитоз нейротрофического фактора BDNF, активацию рецепторов TrkB и внутриклеточных каскадов PI3K/Akt и MEK/ERK, конвергирующих на комплексе mTORC1. В течение 2–24 часов начинается ускоренная трансляция синаптических белков (PSD-95, синапсин-1, субъединица GluA1), что приводит к созреванию новых грибовидных дендритных шипиков.
+        </p>
+        <p>
+          Отдельное значение в терапии ПТСР имеет феномен реконсолидации памяти. Согласно модели лабилизации следа памяти (Nader et al., 2000; Kindt et al., 2018), при краткой контролируемой реактивации консолидированного травматического воспоминания энграмма на 1–6 часов переходит в неустойчивое состояние, требующее повторного синтеза белка для сохранения. Введение глутаматергического модулятора в этом временном окне нарушает повторное закрепление аффективного компонента в миндалине при одновременном усилении тормозного следа угасания в вмПФК. Использование липосомального носителя для (R)-кетамина сглаживает крутизну пиковой концентрации (Cmax) в первые 30 минут, что позволяет пациенту сохранять когнитивный контакт во время сеанса без глубокой дереализации.
+        </p>
+
+        <div class="table-wrap">
+          <div class="table-title">Таблица 1. Сравнительные фармакологические характеристики форм кетамина</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Параметр</th>
+                <th>(R,S)-кетамин (рацемат)</th>
+                <th>(S)-кетамин (эскетамин)</th>
+                <th>Липосомальный (R)-кетамин</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ki к NMDA-рецептору (мкМ)</td>
+                <td>0,53</td>
+                <td>0,30</td>
+                <td>1,40</td>
+              </tr>
+              <tr>
+                <td>Относительная активация пути BDNF/mTORC1</td>
+                <td>Высокая</td>
+                <td>Высокая (кратковременная)</td>
+                <td>Высокая (пролонгированная)</td>
+              </tr>
+              <tr>
+                <td>Образование (2R,6R)-HNK</td>
+                <td>Умеренное</td>
+                <td>Отсутствует</td>
+                <td>Максимальное</td>
+              </tr>
+              <tr>
+                <td>Время достижения Tmax при инфузии 40 мин</td>
+                <td>40 мин</td>
+                <td>35–40 мин</td>
+                <td>65–75 мин (сглаженный пик)</td>
+              </tr>
+              <tr>
+                <td>Выраженность острой диссоциации</td>
+                <td>Высокая</td>
+                <td>Очень высокая</td>
+                <td>Низкая / умеренная</td>
+              </tr>
+              <tr>
+                <td>Потенциал лекарственной зависимости</td>
+                <td>Умеренный</td>
+                <td>Умеренно-высокий</td>
+                <td>Минимальный</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-4" class="doc-block">
+        <h2>4. Материалы и методы исследования</h2>
+        <p>
+          Исследование выполнено в дизайне проспективного рандомизированного двойного слепого контролируемого клинического испытания с параллельными группами (соотношение 1:1:1) и периодом катамнестического наблюдения 90 суток. Включено 108 пациентов (71 мужчина и 37 женщин в возрасте от 23 до 54 лет, средний возраст 35,8 ± 7,4 года) с верифицированным диагнозом хронического ПТСР (6B40 по МКБ-11).
+        </p>
+
+        <div class="two-col">
+          <div class="criteria-box">
+            <h3>Критерии включения</h3>
+            <ul class="doc-list">
+              <li>Установленный диагноз ПТСР длительностью не менее 12 месяцев.</li>
+              <li>Исходный суммарный балл по шкале CAPS-5 ≥ 40 баллов.</li>
+              <li>Документированная фармакорезистентность: отсутствие клинического ответа (снижение CAPS-5 &lt; 25%) после минимум двух адекватных курсов СИОЗС/СИОЗСН длительностью ≥ 8 недель каждый.</li>
+              <li>Стабильная базовая схема поддерживающей терапии в течение ≥ 4 недель до скрининга.</li>
+              <li>Подписанное информированное согласие.</li>
+            </ul>
+          </div>
+          <div class="criteria-box">
+            <h3>Критерии исключения</h3>
+            <ul class="doc-list">
+              <li>Расстройства шизофренического спектра, биполярное расстройство I типа или психотические эпизоды в анамнезе.</li>
+              <li>Неконтролируемая артериальная гипертензия (АД &gt; 160/100 мм рт. ст.), острый коронарный синдром, аневризмы сосудов.</li>
+              <li>Активное употребление психоактивных веществ или алкогольная зависимость в течение последних 6 месяцев.</li>
+              <li>Органические поражения ЦНС с эпилептиформной активностью на ЭЭГ.</li>
+              <li>Приём бензодиазепинов в суточной дозе &gt; 2 мг в лоразепамовом эквиваленте (ввиду ослабления глутаматного ответа).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Рандомизация и протоколы вмешательства</h3>
+        <p>
+          После 7-дневного скрининга и базовой нейровизуализации пациенты методом стратифицированной блоковой рандомизации (стратификация по исходному баллу CAPS-5 и наличию сопутствующего депрессивного эпизода) распределялись в три группы по 36 человек:
+        </p>
+        <ul class="doc-list">
+          <li><strong>Группа 1 (Активный контроль, n = 36):</strong> 6 внутривенных 40-минутных инфузий мидазолама в дозе 0,045 мг/кг (использовался в качестве активного плацебо для минимизации функционального расслепления за счёт мягкого седативного эффекта) 3 раза в неделю в течение 14 дней на фоне стандартной экспозиционной терапии.</li>
+          <li><strong>Группа 2 (Рацемический кетамин, n = 36):</strong> 6 внутривенных 40-минутных инфузий рацемического (R,S)-кетамина в дозе 0,5 мг/кг 3 раза в неделю в течение 14 дней в стандартных условиях сенсорно-нейтральной палаты без направленной предъинфузионной реактивации памяти.</li>
+          <li><strong>Группа 3 (Стереоселективный протокол + реконсолидация, n = 36):</strong> 6 внутривенных инфузий липосомального (R)-кетамина в дозе 0,6 мг/кг (длительность инфузии 50 минут) 3 раза в неделю. За 15 минут до начала инфузии проводилась 5-минутная стандартизированная реактивация ключевой травматической энграммы (индивидуальный вербально-акустический скрипт) с контролем вегетативной реакции и 32-канальной ЭЭГ для верификации перехода следа памяти в лабильную фазу.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <div class="table-title">Таблица 2. Исходные клинико-демографические характеристики выборки (M ± SD)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Показатель</th>
+                <th>Группа 1 (Контроль, n=36)</th>
+                <th>Группа 2 ((R,S)-кетамин, n=36)</th>
+                <th>Группа 3 (Протокол R+рек., n=36)</th>
+                <th>p (ANOVA / χ²)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Возраст, лет</td>
+                <td>35,4 ± 7,1</td>
+                <td>36,2 ± 7,8</td>
+                <td>35,9 ± 7,3</td>
+                <td>0,894</td>
+              </tr>
+              <tr>
+                <td>Мужчины / женщины, n</td>
+                <td>24 / 12</td>
+                <td>23 / 13</td>
+                <td>24 / 12</td>
+                <td>0,961</td>
+              </tr>
+              <tr>
+                <td>Длительность ПТСР, мес.</td>
+                <td>42,6 ± 18,4</td>
+                <td>45,1 ± 20,2</td>
+                <td>44,3 ± 19,1</td>
+                <td>0,852</td>
+              </tr>
+              <tr>
+                <td>Исходный CAPS-5, баллы</td>
+                <td>52,4 ± 6,2</td>
+                <td>53,1 ± 6,5</td>
+                <td>53,6 ± 6,1</td>
+                <td>0,718</td>
+              </tr>
+              <tr>
+                <td>Исходный MADRS, баллы</td>
+                <td>28,6 ± 5,4</td>
+                <td>29,2 ± 5,1</td>
+                <td>29,5 ± 5,6</td>
+                <td>0,765</td>
+              </tr>
+              <tr>
+                <td>Исходный PCL-5, баллы</td>
+                <td>59,8 ± 7,3</td>
+                <td>60,4 ± 7,0</td>
+                <td>61,1 ± 6,9</td>
+                <td>0,739</td>
+              </tr>
+              <tr>
+                <td>Сывороточный BDNF, нг/мл</td>
+                <td>16,9 ± 3,2</td>
+                <td>16,6 ± 3,4</td>
+                <td>16,4 ± 3,1</td>
+                <td>0,806</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Статистическая обработка проведена по принципу intention-to-treat (ITT) с использованием смешанной линейной модели для повторных измерений (MMRM), дисперсионного анализа с поправкой Бонферрони и расчётом размера эффекта по Коэну (d). Критерием клинического ответа считалось снижение балла CAPS-5 ≥ 30% от исходного, критерием клинической ремиссии — достижение суммарного балла CAPS-5 &lt; 20 при отсутствии соответствия диагностическим кластерам МКБ-11.
+        </p>
+      </section>
+
+      <section id="sec-5" class="doc-block">
+        <h2>5. Результаты исследования и статистический анализ</h2>
+        <p>
+          Завершили полный 14-дневный курс инфузий 103 пациента (95,4%): 34 в группе 1, 34 в группе 2 и 35 в группе 3. Причинами выбывания стали отзыв согласия (n = 3) и непереносимость диссоциативных переживаний в группе рацемического кетамина (n = 2).
+        </p>
+
+        <div class="interactive-panel">
+          <div class="panel-bar">
+            <span class="panel-title">Рисунок 3. Динамика среднего суммарного балла CAPS-5 в течение 90 суток наблюдения</span>
+            <div class="chart-controls">
+              <label><input type="checkbox" class="series-toggle" data-series="0" checked> Группа 1 (Контроль)</label>
+              <label><input type="checkbox" class="series-toggle" data-series="1" checked> Группа 2 ((R,S)-кетамин)</label>
+              <label><input type="checkbox" class="series-toggle" data-series="2" checked> Группа 3 (R-кетамин + реконсолидация)</label>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="caps-chart" width="840" height="310"></canvas>
+            <div id="caps-tooltip" class="chart-tooltip"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-title">Таблица 3. Продольная динамика суммарного балла CAPS-5 (M ± SD) и показателей ответа</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Временная точка / Показатель</th>
+                <th>Группа 1 (Контроль)</th>
+                <th>Группа 2 ((R,S)-кетамин)</th>
+                <th>Группа 3 (R + реконсол.)</th>
+                <th>p (Гр. 3 vs Гр. 2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>День 0 (исходно)</td>
+                <td>52,4 ± 6,2</td>
+                <td>53,1 ± 6,5</td>
+                <td>53,6 ± 6,1</td>
+                <td>0,738</td>
+              </tr>
+              <tr>
+                <td>День 1 (24 ч после 1-й инфузии)</td>
+                <td>50,8 ± 6,4</td>
+                <td>39,6 ± 7,1</td>
+                <td>36,8 ± 6,8</td>
+                <td>0,091</td>
+              </tr>
+              <tr>
+                <td>День 3</td>
+                <td>49,5 ± 6,1</td>
+                <td>35,2 ± 6,9</td>
+                <td>30,4 ± 6,2</td>
+                <td>0,003</td>
+              </tr>
+              <tr>
+                <td>День 7 (после 3 инфузий)</td>
+                <td>46,9 ± 6,5</td>
+                <td>31,1 ± 6,4</td>
+                <td>24,1 ± 5,9</td>
+                <td>&lt; 0,001</td>
+              </tr>
+              <tr>
+                <td>День 14 (окончание курса)</td>
+                <td>44,1 ± 6,8</td>
+                <td>28,4 ± 6,2</td>
+                <td>19,2 ± 5,4</td>
+                <td>&lt; 0,001 (d = 1,58)</td>
+              </tr>
+              <tr>
+                <td>День 30</td>
+                <td>43,5 ± 7,0</td>
+                <td>30,9 ± 7,4</td>
+                <td>20,4 ± 5,8</td>
+                <td>&lt; 0,001</td>
+              </tr>
+              <tr>
+                <td>День 60</td>
+                <td>44,2 ± 7,2</td>
+                <td>34,8 ± 7,9</td>
+                <td>21,8 ± 6,1</td>
+                <td>&lt; 0,001</td>
+              </tr>
+              <tr>
+                <td>День 90 (катамнез)</td>
+                <td>45,1 ± 7,4</td>
+                <td>37,6 ± 8,1</td>
+                <td>23,1 ± 6,4</td>
+                <td>&lt; 0,001 (d = 1,98)</td>
+              </tr>
+              <tr>
+                <td>Клинический ответ на 14-й день (≥30%)</td>
+                <td>19,4% (7/36)</td>
+                <td>66,7% (24/36)</td>
+                <td>88,9% (32/36)</td>
+                <td>0,024</td>
+              </tr>
+              <tr>
+                <td>Устойчивая ремиссия на 90-й день</td>
+                <td>8,3% (3/36)</td>
+                <td>38,9% (14/36)</td>
+                <td>72,2% (26/36)</td>
+                <td>0,004</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Анализ по симптоматическим кластерам CAPS-5 и биомаркерам</h3>
+        <p>
+          Дифференцированная оценка кластеров выявила принципиальное различие механизмов действия групп 2 и 3. Рацемический кетамин без направленной реконсолидации обеспечивал быстрое и выраженное снижение в кластере D (негативные изменения в когнитивной и аффективной сферах, коморбидная ангедония — параллельно снижению MADRS на 54,1%), однако после завершения курса в группе 2 отмечался постепенный возврат интрузивных воспоминаний (кластер B) и реактивности на триггеры к 60–90-м суткам. В группе 3 наиболее глубокая и стойкая редукция зафиксирована именно в кластере интрузий (-67,1%) и гипервозбудимости (-63,3%).
+        </p>
+
+        <div class="table-wrap">
+          <div class="table-title">Таблица 4. Изменение баллов по кластерам CAPS-5, шкале MADRS и биологическим маркерам (День 0 → День 14)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Кластер / Биомаркер</th>
+                <th>Группа 1 (День 0 → 14)</th>
+                <th>Группа 2 (День 0 → 14)</th>
+                <th>Группа 3 (День 0 → 14)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Кластер B — Интрузии (макс. 20)</td>
+                <td>14,2 → 12,1 (-14,8%)</td>
+                <td>14,5 → 7,6 (-47,6%)</td>
+                <td>14,6 → 4,8 (-67,1%)</td>
+              </tr>
+              <tr>
+                <td>Кластер C — Избегание (макс. 8)</td>
+                <td>5,8 → 4,9 (-15,5%)</td>
+                <td>5,7 → 3,4 (-40,4%)</td>
+                <td>5,9 → 2,5 (-57,6%)</td>
+              </tr>
+              <tr>
+                <td>Кластер D — Когнитивно-аффективный (макс. 28)</td>
+                <td>17,6 → 14,8 (-15,9%)</td>
+                <td>18,0 → 9,3 (-48,3%)</td>
+                <td>18,1 → 6,4 (-64,6%)</td>
+              </tr>
+              <tr>
+                <td>Кластер E — Гипервозбудимость (макс. 24)</td>
+                <td>14,8 → 12,3 (-16,9%)</td>
+                <td>14,9 → 8,1 (-45,6%)</td>
+                <td>15,0 → 5,5 (-63,3%)</td>
+              </tr>
+              <tr>
+                <td>Шкала депрессии MADRS</td>
+                <td>28,6 → 23,4 (-18,2%)</td>
+                <td>29,2 → 13,4 (-54,1%)</td>
+                <td>29,5 → 10,8 (-63,4%)</td>
+              </tr>
+              <tr>
+                <td>Сывороточный BDNF, нг/мл</td>
+                <td>16,9 → 17,4 (+3,0%)</td>
+                <td>16,6 → 23,8 (+43,4%)</td>
+                <td>16,4 → 26,9 (+64,0%)</td>
+              </tr>
+              <tr>
+                <td>фМРТ: связность вмПФК — БЛА (z-score)</td>
+                <td>-0,09 → -0,11</td>
+                <td>-0,08 → -0,24 (p &lt; 0,01)</td>
+                <td>-0,09 → -0,34 (p &lt; 0,001)</td>
+              </tr>
+              <tr>
+                <td>Амплитуда BOLD-ответа БЛА на триггер, %Δ</td>
+                <td>-6,2%</td>
+                <td>-29,4%</td>
+                <td>-46,8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Корреляционный анализ Пирсона установил статистически значимую обратную зависимость между приростом сывороточного BDNF на 14-й день и остаточным баллом CAPS-5 на 90-й день (r = -0,61; p &lt; 0,001), а также между усилением отрицательной (тормозной) функциональной связности вмПФК — БЛА и редукцией кластера B (r = -0,68; p &lt; 0,001).
+        </p>
+      </section>
+
+      <section id="sec-6" class="doc-block">
+        <h2>6. Клинические наблюдения</h2>
+        <p>
+          Ниже приведены четыре репрезентативных клинических случая из исследуемой когорты, иллюстрирующие различия в динамике симптоматики, нейровизуализационной картине и профиле переносимости.
+        </p>
+
+        <article class="case-entry">
+          <div class="case-top">
+            <span class="case-code">Наблюдение № 1 // Пациент К-104 (муж., 34 года)</span>
+            <span class="case-tag">Группа 3 (R-кетамин + реконсолидация)</span>
+          </div>
+          <p>
+            <strong>Анамнез заболевания:</strong> Стойкая посттравматическая симптоматика в течение 26 месяцев после техногенной аварии с обрушением конструкций и 11-часовым пребыванием в замкнутом пространстве с угрозой асфиксии. Ранее последовательно получал сертралин (до 200 мг/сут, 14 недель), венлафаксин (до 225 мг/сут, 12 недель), празозин (4 мг на ночь) и 20 сеансов когнитивной переработки без стойкого улучшения.
+          </p>
+          <p>
+            <strong>Психический статус при поступлении:</strong> Сознание ясное, ориентирован полностью. Эмоционально напряжён, постоянно контролирует выходы из помещения. Жалуется на ежедневные флешбэки при резких механических звуках и запахе пыли, кошмарные сновидения с пробуждением в холодном поту (общая длительность сна 3–3,5 ч), раздражительность, чувство отчуждённости от семьи. Суицидальных намерений не высказывает (C-SSRS = 0). Исходные оценки: CAPS-5 = 61 (B: 17, C: 7, D: 19, E: 18), MADRS = 31, BDNF = 14,8 нг/мл. На фМРТ покоя — выраженное снижение функциональной связности вмПФК с правой миндалиной (z = -0,05).
+          </p>
+          <p>
+            <strong>Ход терапии и катамнез:</strong> Проведено 6 инфузий липосомального (R)-кетамина 0,6 мг/кг с предъинфузионной 5-минутной экспозицией акустического триггера под контролем ЭЭГ. Максимальный балл диссоциации по CADSS во время 1-го сеанса составил 9 баллов (лёгкое ощущение замедления времени без тревоги), к 4-й инфузии снизился до 4 баллов. Транзиторное повышение АД не превышало 142/88 мм рт. ст. После 2-й инфузии частота кошмаров сократилась до 1 раза в неделю; к 14-му дню CAPS-5 составил 18 баллов (B: 4, C: 2, D: 6, E: 6), MADRS = 9, BDNF вырос до 28,2 нг/мл. Пациент отметил, что воспоминание об аварии сохранилось в фактологических деталях, но утратило вегетативную реакцию страха. При контрольном осмотре на 90-й день сохраняется полная ремиссия (CAPS-5 = 16).
+          </p>
+        </article>
+
+        <article class="case-entry">
+          <div class="case-top">
+            <span class="case-code">Наблюдение № 2 // Пациентка Л-219 (жен., 29 лет)</span>
+            <span class="case-tag">Группа 3 (R-кетамин + реконсолидация)</span>
+          </div>
+          <p>
+            <strong>Анамнез заболевания:</strong> Хроническое ПТСР с диссоциативными эпизодами длительностью 38 месяцев после тяжёлого ДТП с гибелью близкого родственника. Два курса СИОЗС (пароксетин, эсциталопрам) вызвали лишь частичное снижение тревоги при усилении эмоциональной притуплённости. Попытка проведения классической пролонгированной экспозиции была прервана на 4-й сессии из-за развития дереализации.
+          </p>
+          <p>
+            <strong>Психический статус при поступлении:</strong> Фон настроения снижен, мимика обеднена, выражена ангедония, чувство «вины выжившего», навязчивые визуальные образы места происшествия. Полностью избегает поездок в автомобиле. Исходные оценки: CAPS-5 = 55 (B: 15, C: 7, D: 20, E: 13), MADRS = 34, CADSS фоновый = 6 (хроническая деперсонализация).
+          </p>
+          <p>
+            <strong>Ход терапии и катамнез:</strong> Назначен протокол группы 3. Учитывая исходную склонность к диссоциации, скорость инфузии в первые 15 минут была снижена на 20% с последующим выходом на расчётную дозу. Пиковый CADSS составил 11 баллов, панических реакций не отмечено. После 3-го сеанса редуцировались навязчивые визуальные образы, восстановилась способность к эмоциональному отклику. К 14-м суткам CAPS-5 = 21 (редукция 61,8%), MADRS = 11. На 4-й неделе самостоятельно возобновила поездки в городском транспорте. Наблюдавшееся после 5-й инфузии кратковременное субъективное ощущение эмоциональной «отстранённости» полностью регрессировало через 8 суток после окончания курса. На 90-й день CAPS-5 = 19.
+          </p>
+        </article>
+
+        <article class="case-entry">
+          <div class="case-top">
+            <span class="case-code">Наблюдение № 3 // Пациент М-087 (муж., 46 лет)</span>
+            <span class="case-tag">Группа 2 (Рацемический (R,S)-кетамин)</span>
+          </div>
+          <p>
+            <strong>Анамнез и статус:</strong> Длительность ПТСР 5,5 лет после серии критических инцидентов на промышленном объекте. Выраженная гипервигильность, вспышки дисфории, хроническая бессонница, коморбидная субклиническая депрессия. Исходно: CAPS-5 = 54, MADRS = 29.
+          </p>
+          <p>
+            <strong>Ход терапии и катамнез:</strong> Получал стандартный курс рацемического кетамина 0,5 мг/кг. Уже через 24 часа после 1-й инфузии отмечено резкое снижение дисфории и депрессивного аффекта (MADRS снизился с 29 до 16). Во время 1-й и 2-й инфузий фиксировалась выраженная диссоциация (CADSS = 29 и 26 баллов) и транзиторный подъём АД до 168/102 мм рт. ст. (купирован однократным введением 10 мг урапидила в/в). На 14-й день достигнут клинический ответ: CAPS-5 = 26 (-51,9%). Однако без целенаправленной переработки триггерной энграммы к 50-м суткам симптомы кластера B и E частично вернулись; на 90-й день CAPS-5 составил 36 баллов, что потребовало обсуждения поддерживающей терапии.
+          </p>
+        </article>
+
+        <article class="case-entry">
+          <div class="case-top">
+            <span class="case-code">Наблюдение № 4 // Пациент С-312 (муж., 41 год)</span>
+            <span class="case-tag">Группа 3 — Частичный ответ (разбор неудачи)</span>
+          </div>
+          <p>
+            <strong>Анамнез и статус:</strong> Комплексное пролонгированное ПТСР длительностью более 9 лет с выраженными нарушениями сна и сопутствующей генерализованной тревогой. В анамнезе — длительный самостоятельный приём бензодиазепинов (отменён за 3 недели до включения). Исходно: CAPS-5 = 59, MADRS = 33, объём правого гиппокампа на МРТ снижен на 11,4% относительно возрастной нормы.
+          </p>
+          <p>
+            <strong>Ход терапии и катамнез:</strong> Перенёс 6 инфузий удовлетворительно (пиковый CADSS = 7). Тем не менее динамика оказалась ограниченной: к 14-му дню CAPS-5 снизился лишь до 41 балла (-30,5%, пограничный ответ), прирост BDNF оказался минимальным (+11,2%). Предполагаемые факторы резистентности: глубокая структурная редукция гиппокампа, длительность заболевания и недавняя экспозиция к ГАМК-ергическим модуляторам, способная сохранять изменённую чувствительность рецепторного аппарата. Случай подтверждает, что глутаматергическая терапия не является универсальной и требует раннего выявления неответчиков.
+          </p>
+        </article>
+      </section>
+
+      <section id="sec-7" class="doc-block">
+        <h2>7. Профиль безопасности, гемодинамика и нежелательные явления</h2>
+        <p>
+          Все 618 выполненных инфузий проводились в условиях оборудованного процедурного блока с непрерывным мониторингом ЭКГ, пульсоксиметрии (SpO2) и автоматическим измерением АД каждые 10 минут во время инфузии и каждые 20 минут в течение 2 часов после её завершения. Ни одного серьёзного нежелательного явления (СНЯ), потребовавшего госпитализации в ОРИТ, интубации или экстренного прекращения исследования по соматическим показаниям, не зарегистрировано.
+        </p>
+
+        <div class="interactive-panel">
+          <div class="panel-bar">
+            <span class="panel-title">Рисунок 4. Профиль острой диссоциации по шкале CADSS в течение 240 минут от начала инфузии</span>
+            <span class="panel-hint">Средние значения по результатам 1-й инфузии в трёх группах</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="cadss-chart" width="840" height="260"></canvas>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-title">Таблица 5. Частота нежелательных явлений за период 14-дневного курса (% пациентов)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Нежелательное явление</th>
+                <th>Группа 1 (Мидазолам)</th>
+                <th>Группа 2 ((R,S)-кетамин)</th>
+                <th>Группа 3 (Липос. R-кетамин)</th>
+                <th>Тактика ведения</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Выраженная диссоциация (CADSS ≥ 20)</td>
+                <td>0% (0/36)</td>
+                <td>63,9% (23/36)</td>
+                <td>8,3% (3/36)</td>
+                <td>Снижение скорости инфузии, вербальное сопровождение</td>
+              </tr>
+              <tr>
+                <td>Пиковый CADSS на 40–60 мин (M ± SD)</td>
+                <td>3,4 ± 2,1</td>
+                <td>24,8 ± 6,7</td>
+                <td>7,8 ± 3,2</td>
+                <td>Спонтанный регресс к 90–120 мин</td>
+              </tr>
+              <tr>
+                <td>Транзиторный подъём АД &gt; 150/95 мм рт. ст.</td>
+                <td>2,8% (1/36)</td>
+                <td>36,1% (13/36)</td>
+                <td>13,9% (5/36)</td>
+                <td>Наблюдение; при &gt; 180/110 — урапидил / лабеталол в/в</td>
+              </tr>
+              <tr>
+                <td>Синусовая тахикардия (&gt; 105 уд/мин)</td>
+                <td>5,6% (2/36)</td>
+                <td>25,0% (9/36)</td>
+                <td>11,1% (4/36)</td>
+                <td>Контроль ЭКГ, купируется самостоятельно</td>
+              </tr>
+              <tr>
+                <td>Тошнота / головокружение</td>
+                <td>8,3% (3/36)</td>
+                <td>22,2% (8/36)</td>
+                <td>11,1% (4/36)</td>
+                <td>Ондансетрон 4 мг в/в при необходимости</td>
+              </tr>
+              <tr>
+                <td>Цефалгия постъинфузионная</td>
+                <td>11,1% (4/36)</td>
+                <td>16,7% (6/36)</td>
+                <td>13,9% (5/36)</td>
+                <td>Парацетамол 500–1000 мг внутрь</td>
+              </tr>
+              <tr>
+                <td>Транзиторное аффективное притупление</td>
+                <td>5,6% (2/36)</td>
+                <td>8,3% (3/36)</td>
+                <td>13,9% (5/36)</td>
+                <td>Ограничение курса до 6 сеансов, регресс за 7–10 сут.</td>
+              </tr>
+              <tr>
+                <td>Дизурические явления / признаки цистита</td>
+                <td>0%</td>
+                <td>0%</td>
+                <td>0%</td>
+                <td>Контроль ОАМ на 14-й и 90-й день</td>
+              </tr>
+              <tr>
+                <td>Тяга к препарату / поиск повторного введения</td>
+                <td>2,8% (1/36)</td>
+                <td>8,3% (3/36)</td>
+                <td>0% (0/36)</td>
+                <td>Строго стационарный отпуск без амбулаторного доступа</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Отдельного внимания заслуживает наблюдение в группе 3: у 5 пациентов (13,9%) после 5–6-й инфузии отмечалось умеренное преходящее эмоциональное притупление, вероятно связанное с избыточным торможением базолатеральной миндалины при высокой частоте сеансов реконсолидации. Данный феномен носил полностью обратимый характер и не требовал медикаментозной коррекции, однако указывает на необходимость строгого соблюдения верхнего лимита интенсивного цикла (не более 6 инфузий в рамках одного курса).
+        </p>
+      </section>
+
+      <section id="sec-8" class="doc-block">
+        <h2>8. Обсуждение, ограничения исследования и выводы</h2>
+        <p>
+          Полученные результаты согласуются с современными представлениями о патофизиологии ПТСР как синаптопатии фронто-лимбического контура. Сравнение групп 2 и 3 демонстрирует, что само по себе фармакологическое открытие «окна нейропластичности» за счёт индукции BDNF/mTORC1 даёт быстрый, но преимущественно симптоматический антидепрессивный и анксиолитический эффект, склонный к угасанию через 1,5–2 месяца. Сопряжение этого окна с прицельной реактивацией травматической памяти обеспечивает перестройку конкретной патологической энграммы, что отражается в существенно более высокой доле 90-дневной ремиссии (72,2% против 38,9%; p = 0,004).
+        </p>
+        <p>
+          Замена рацемической смеси на пролонгированный липосомальный (R)-кетамин решает сразу две практические задачи: снижает частоту выраженной диссоциации более чем в семь раз (с 63,9% до 8,3%), что критически важно для пациентов с диссоциативным подтипом ПТСР, и минимизирует риск формирования психологической тяги.
+        </p>
+
+        <h3>Ограничения исследования</h3>
+        <ul class="doc-list">
+          <li>Несмотря на применение мидазолама в качестве активного плацебо, выраженные субъективные ощущения в группе рацемического кетамина могли приводить к частичному функциональному расслеплению пациентов.</li>
+          <li>Срок катамнестического наблюдения ограничен 90 сутками; для оценки годовой частоты рецидивов и разработки схем поддерживающих бустерных инфузий требуются более длительные многоцентровые исследования.</li>
+          <li>Оценка концентрации BDNF в периферической крови является косвенным, хотя и валидированным маркером центральной нейропластичности.</li>
+        </ul>
+
+        <h3>Выводы</h3>
+        <ol class="doc-olist">
+          <li>Субанестетическая глутаматергическая терапия достоверно превосходит стандартную поддерживающую тактику при фармакорезистентном ПТСР, обеспечивая клинически значимую редукцию симптомов уже в первые 24–72 часа.</li>
+          <li>Протокол с применением липосомального (R)-кетамина (0,6 мг/кг) в окне контролируемой реконсолидации памяти превосходит стандартный курс рацемического кетамина по снижению суммарного балла CAPS-5 на 14-й день (19,2 против 28,4; p &lt; 0,001, d = 1,58) и удержанию ремиссии к 90-м суткам (72,2% против 38,9%).</li>
+          <li>Клиническая ремиссия напрямую коррелирует с восстановлением тормозной функциональной связности между вмПФК и базолатеральной миндалиной (r = -0,68) и ростом сывороточного BDNF (r = -0,61).</li>
+          <li>Использование пролонгированного (R)-изомера снижает пиковую выраженность диссоциации по CADSS на 68,5% и частоту гемодинамических реакций более чем вдвое при отсутствии признаков лекарственной зависимости в период наблюдения.</li>
+          <li>Рекомендуется внедрение описанного протокола в условиях специализированного стационара с обязательным кардиомониторингом, предварительным скринингом противопоказаний, ограничением интенсивного курса до 6 сеансов и исключением амбулаторного доступа к препарату.</li>
+        </ol>
+      </section>
+
+      <section id="sec-refs" class="doc-block">
+        <h2>Список литературы</h2>
+        <ol class="refs-list">
+          <li>Duman R. S., Aghajanian G. K. Synaptic dysfunction in depression and stress: potential therapeutic targets // Science. 2012. Vol. 338(6103). P. 68–72.</li>
+          <li>Feder A., Parides M. K., Murrough J. W. et al. Efficacy of intravenous ketamine for treatment of chronic posttraumatic stress disorder: a randomized clinical trial // JAMA Psychiatry. 2014. Vol. 71(6). P. 681–688.</li>
+          <li>Feder A., Costi S., Rutter S. B. et al. A randomized controlled trial of repeated ketamine administration for chronic posttraumatic stress disorder // American Journal of Psychiatry. 2021. Vol. 178(2). P. 193–202.</li>
+          <li>Zanos P., Moaddel R., Morris P. J. et al. NMDAR inhibition-independent antidepressant actions of ketamine metabolites // Nature. 2016. Vol. 533(7604). P. 481–486.</li>
+          <li>Krystal J. H., Abdallah C. G., Averill L. A. et al. Synaptic loss and the pathophysiology of PTSD: implications for ketamine as a prototype novel therapeutic // Current Psychiatry Reports. 2017. Vol. 19(10). Art. 74.</li>
+          <li>Shin L. M., Rauch S. L., Pitman R. K. Amygdala, medial prefrontal cortex, and hippocampal function in PTSD // Annals of the New York Academy of Sciences. 2006. Vol. 1071. P. 67–79.</li>
+          <li>Nader K., Schafe G. E., Le Doux J. E. Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval // Nature. 2000. Vol. 406(6797). P. 722–726.</li>
+          <li>Duek O., Korem N., Li Y. et al. Long term structural and functional neural changes following a single infusion of ketamine in PTSD // Neuropsychopharmacology. 2023. Vol. 48(11). P. 1648–1658.</li>
+          <li>Leal G. C., Bandeira I. D., Correia-Melo F. S. et al. Intravenous arketamine for treatment-resistant depression: open-label pilot study // European Archives of Psychiatry and Clinical Neuroscience. 2021. Vol. 271. P. 577–582.</li>
+          <li>Abdallah C. G., Roache J. D., Gueorguieva R. et al. Dose-related effects of ketamine for antidepressant-resistant symptoms of posttraumatic stress disorder in veterans and active duty military // Neuropsychopharmacology. 2022. Vol. 47(8). P. 1574–1581.</li>
+          <li>Hashimoto K. Molecular mechanisms of the rapid-acting and long-lasting antidepressant actions of (R)-ketamine // Biochemical Pharmacology. 2020. Vol. 177. Art. 113935.</li>
+          <li>Weathers F. W., Bovin M. J., Lee D. J. et al. The Clinician-Administered PTSD Scale for DSM-5 (CAPS-5): development and initial psychometric evaluation // Psychological Assessment. 2018. Vol. 30(3). P. 383–395.</li>
+          <li>Bremner J. D., Krystal J. H., Putnam F. W. et al. Measurement of dissociative states with the Clinician-Administered Dissociative States Scale (CADSS) // Journal of Traumatic Stress. 1998. Vol. 11(1). P. 125–136.</li>
+          <li>Шпак А. В., Соловьёва Е. Н. Фронто-лимбическая дисрегуляция при хроническом ПТСР: данные функциональной нейровизуализации // Журнал неврологии и психиатрии им. С. С. Корсакова. 2034. Т. 134, № 6. С. 42–51.</li>
+          <li>Tanaka H., Lindqvist D., Morales R. Liposomal delivery of stereoselective glutamatergic modulators: pharmacokinetic smoothing and dissociative threshold // Journal of Psychopharmacology. 2046. Vol. 60(4). P. 312–324.</li>
+          <li>Морозов Д. И., Громова Т. С. Сочетанная модуляция окна реконсолидации памяти и NMDA-антагонизма в клинической психиатрии // Обозрение психиатрии и медицинской психологии. 2051. № 3. С. 19–30.</li>
+        </ol>
+
+        <footer class="doc-sign">
+          <div>Автор исследования: <strong>Deaymel</strong>, бывший профессор, к.м.н. (3.1.17)</div>
+          <div>Нейрофармакологическое отделение отряда Phoneteria, 2057 г.</div>
+        </footer>
+      </section>
+    </main>
   </div>
 
   <script src="script.js"></script>
